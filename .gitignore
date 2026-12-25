@@ -1,0 +1,15 @@
+# LaTeX のビルド出力（latexmk -outdir=out）
+out/
+
+# outdir を使わずにビルドしたときの中間ファイル
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc

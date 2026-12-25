@@ -1,0 +1,132 @@
+%--------------------------------------------------------------%
+%   Style File for The Master Thesis (LuaLaTeX Optimized)      %
+%--------------------------------------------------------------%
+
+% --- abstract環境の再定義 ---
+\renewenvironment{abstract}
+{%
+    \thispagestyle{empty}
+    \begin{center}%
+    \bigskip%
+    \begin{minipage}{15cm}%
+    \setlength{\parindent}{1em}%
+    {
+        \begin{center}%
+        \LARGE\sffamily\bfseries 論文要旨%
+        \end{center}%
+    } % ここで論文要旨の見出し部分のブロックが閉じる
+}%
+{%
+    \end{minipage}% ここでminipageを閉じる
+    \end{center}%   ここでcenterを閉じる
+    \newpage
+}
+
+% --- 箇条書きの番号 ---
+\renewcommand{\labelenumi}{（\theenumi）}
+
+% --- 見出し名の変更 ---
+\renewcommand{\bibname}{参考文献}
+\renewcommand{\listfigurename}{付 図}
+\renewcommand{\listtablename}{付 表}
+
+% --- 図表・数式番号の定義 (章番号.番号) ---
+\@addtoreset{equation}{chapter}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\@addtoreset{figure}{chapter}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\@addtoreset{table}{chapter}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% --- キャプションのスタイル修正 ---
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{#1\hskip1em #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    #1\hskip1em #2\par
+  \else
+    \global \@minipagefalse
+    \hbox to\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+
+% --- 参照用コマンド ---
+\newcommand{\fgref}[1]{\figurename\hskip0.5em \ref{#1}}
+\newcommand{\tbref}[1]{\tablename\hskip0.5em \ref{#1}}
+\renewcommand{\eqref}[1]{式(\ref{#1})}
+
+% --- 表紙用設定 ---
+\newenvironment{toppage}
+{
+    \thispagestyle{empty}
+    \begin{center}
+}
+{
+    \end{center}
+    \clearpage
+}
+
+% 文字サイズは修士論文サンプル（Word）に合わせる：題目 18pt，専攻・講座・著者名 16pt（明朝）
+% \Huge 等はクラスが 1.095 倍に拡大するため，\fontsize で pt を直接指定する
+\renewcommand{\title}[2]{%
+    \begin{center}
+        \vspace{3.5cm}
+        % 1行目と2行目を同じ段落にして，行の間隔をすべて同じ（27pt）にする
+        {\fontsize{18pt}{27pt}\selectfont\mcfamily #1\\#2\par}
+    \end{center}
+}
+
+\renewcommand{\author}[3]{%
+    {\fontsize{16pt}{24pt}\selectfont\mcfamily #1\par}
+    \vspace{0.3cm}
+    {\fontsize{16pt}{24pt}\selectfont\mcfamily #2\par}
+    \vspace{0.5cm}
+    {\fontsize{16pt}{24pt}\selectfont\mcfamily #3\par}
+}
+
+% --- 章タイトルの書式変更 ---
+\titleformat{\chapter}[block]
+  {\huge\mcfamily\bfseries} % フォント設定（明朝・太字など）
+  {第\thechapter 章}         % ラベル（第1章）
+  {1em}                     % 番号とタイトルの間の空白
+  {}                        % タイトル直前の設定
+  
+\titlespacing{\chapter}{0pt}{0pt}{20pt} % 上下の余白調整（左、上、下）
+
+% --- 謝辞環境 ---
+\newenvironment{gratitude}
+{
+    \cleardoublepage
+    \thispagestyle{empty}
+    \chapter*{謝辞}
+    \addcontentsline{toc}{chapter}{謝辞} % 目次に「謝辞」を表示させる場合
+}
+{
+    \clearpage
+}
+
+% --- 付録環境の定義 ---
+\newenvironment{myappendix}{
+  \clearpage
+  \appendix
+  \pagenumbering{roman}
+  \setcounter{page}{1}
+
+  \makeatletter
+  \def\@chapapp{}
+  \makeatother
+
+  \titleformat{\chapter}[block]
+    {\huge\mcfamily\bfseries}
+    {\thechapter}
+    {1em}
+    {}
+
+  \renewcommand{\thechapter}{付録 \Alph{chapter}}
+
+  \renewcommand{\thesection}{\Alph{chapter}.\arabic{section}}
+}{
+  \clearpage
+}

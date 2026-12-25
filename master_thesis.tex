@@ -1,0 +1,99 @@
+\documentclass[a4paper,11pt,fleqn]{ltjsreport}
+\usepackage{docmute}
+\usepackage{mypackage}
+
+% --- 文書開始 ---
+\begin{document}
+% 行送りは mypackage.sty で設定（40字×35行）
+
+% --- 表紙 ---
+\begin{toppage}
+\vspace*{\baselineskip}
+
+% 所属情報とロゴの配置
+\begin{figure}[ht]
+    \centering
+    \begin{minipage}{.65\linewidth}
+        % 12pt（修士論文サンプルに合わせる。\large はクラスの拡大で約13pt になるため使わない）
+        \fontsize{12pt}{5mm}\selectfont
+        \textbf{京都大学大学院工学研究科}\\
+        \textbf{都市社会工学専攻修士論文}\\
+        \textbf{令和9年2月}\\
+        \vspace{3mm}\\
+        Master's Thesis\\Department of Urban Management\\Graduate School of Engineering\\Kyoto University\\February 2027
+    \end{minipage}
+    \begin{minipage}{.33\linewidth}
+        \begin{centering}
+            \vspace*{-5mm}
+            \includegraphics[height=25mm, clip]{fig/logo.png}
+        \end{centering}
+    \end{minipage}
+\end{figure}
+
+% 境界線 (picture環境)
+\vspace{-2mm}
+\begin{flushleft}
+    \begin{picture}(165, 10)
+        \setlength{\unitlength}{1mm}
+        \thicklines
+        \put(0, 5){\line(1, 0){162}}
+    \end{picture}
+\end{flushleft}
+
+\vspace{-10mm}
+
+% タイトル
+% \title{1行目}{2行目}：{ } は2つまで。3行以上にするときは { } の中で \\ を使って改行する
+\title{Hydrate-Based CO$_2$ Sequestrationにおける}{CO$_2$ハイドレート層の形成・遮蔽効果と\\力学的安定性に関するTHMC連成解析}
+
+\vspace{3cm}
+
+% 著者情報
+\author{京都大学大学院 工学研究科 都市社会工学専攻}{ジオマネジメント工学講座 ジオフロントシステム工学分野}{鳥居 大智}
+
+\end{toppage}
+
+% --- 前付 ---
+\pagenumbering{roman}
+\begin{abstract}
+    ここに要旨を記述します。
+    % \input{Abstract.tex}
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% --- 本文 ---
+\pagenumbering{arabic}
+
+\input{chapter01.tex}
+\input{chapter02.tex}
+\input{chapter03.tex}
+\input{chapter04.tex}
+\input{chapter05.tex}
+\input{chapter06.tex}
+\input{chapter07.tex}
+\input{chapter08.tex}
+% \input{exam01.tex} 
+% \input{exam02.tex} 
+% \input{exam03.tex} 
+
+% --- 参考文献 ---
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{参考文献}
+\printbibliography[title=参考文献]
+
+% --- 謝辞の読み込み ---
+\begin{gratitude}
+    % \input{gratitude}
+\end{gratitude}
+
+% --- 付録 ---
+\begin{myappendix}
+  % 付録ができたら有効にする（Appendix01.tex はテンプレートのサンプル）
+  % \input{Appendix01.tex}
+  % \input{Appendix01.tex}
+\end{myappendix}
+
+\end{document}

@@ -1,0 +1,68 @@
+\documentclass[a4paper,11pt,fleqn]{ltjsreport}
+\usepackage{mypackage}
+\begin{document}
+\chapter{試用}
+\vspace{-5mm}%タイトルとの空白を埋める
+\section{図表式の記述}
+\subsection{図}
+図は，\fgref{kyodai01}のようになる．
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width = 7cm]{fig/logo.png}
+  \caption{京都大学}
+  \label{kyodai01}
+\end{figure}
+
+横並びは，次のように．
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width = 7cm]{fig/logo.png}
+    \subcaption{京都大学}
+  \end{minipage}
+  \hfill  
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \includegraphics[width = 7cm]{fig/logo.png}
+    \subcaption{京都大学ロゴ}
+  \end{minipage}
+  \caption{ロゴ横並び}
+\end{figure}
+
+\subsection{表}
+表は，\tbref{constant_3ddem1}のように．
+\begin{table}[H]
+  \centering
+  \caption{諸定数}
+  \begin{tabular}{lrc}\hline
+    重力加速度 & $g$ [m/$\mathrm{s^2}$] & 9.8065 \\
+    反発係数 & $e$[-] & 0.10 \\
+    動摩擦係数 & $\mu$[-] & 1.00 \\
+    粒子半径 & $a$[m] & 0.011 \\
+    粒子平均体積半径 & $r_0$[m] & 0.011 \\
+    粒子衝突角 & $\xi$[deg] & 60 \\ 
+    初期充填状態のかさ密度 & $\rho_0$[kg/$\mathrm{m^3}$] & 1.575$\times\mathrm{10^3}$ \\\hline
+  \end{tabular}
+  \label{constant_3ddem1}
+\end{table}
+
+\subsection{式}
+$\sigma^{ji}$は，\eqref{Kana1sigmaji}で表される．
+\begin{equation}
+  \label{Kana1sigmaji}
+  \sigma^{ji} = \frac{1}{3}\delta_{ji}\sigma^{kk} + \tilde{\sigma}^{ji} + \sigma^{\qty[ji]}
+\end{equation}
+
+\section{本研究の位置づけ}
+金谷\cite{Kanatani1979NO1}\cite{Kanatani1979NO2}が提唱した粒状体流れの方程式について，加納ら\cite{Kano1996}は，摩擦散逸と衝突散逸を考慮して発展させ，DEM解析を用いて方程式と比較している．
+彼らの論文では，実験結果\cite{Kano1993}と方程式による結果は非常に良い一致を見せている一方で，傾斜角度15$^\circ$程度の比較的緩やかな斜面に対しての検証に留まっている．
+斜面崩壊では，地滑りのような比較的緩やかな傾斜から，がけ崩れのような急な斜面まで様々な条件が考えられる．
+また，加納ら\cite{Kano1993}の行ったDEM解析との比較は行われておらず，同条件での比較検討が必要と考えられる．
+そこで，本研究では金谷\cite{Kanatani1979NO1}\cite{Kanatani1979NO2}と加納ら\cite{Kano1996}の定式化した粒状体の方程式について，より急な斜面に適用した場合の挙動を，DEM解析との比較を通して検証した．
+さらに，加納ら\cite{Kano1996}の論文では，数値シミュレーションや数値計算において明らかになっていないパラメータがある．
+特に方程式内のパラメータのうち，粒子の微視的な運動により決定されるパラメータについて，DEM解析より粒子情報を得て決定することで，粒状体流れをより正確に表現し，そのパラメータを明示した．
+加えて，ディリクレ境界条件の代わりに速度勾配や回転速度勾配を与えるノイマン境界条件を用いた場合の粒状体の流れの挙動をDEM解析結果と比較した．
+そして，初期条件の違いが粒状体流れの定常状態に対して影響を与えるのかについて検討した．
+\end{document}

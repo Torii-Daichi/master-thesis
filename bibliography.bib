@@ -1,0 +1,94 @@
+% 参考文献データベース（biblatex + biber）
+%
+% ---- 書き方のルール ----
+% ・並び順は自由（PDFでは本文で引用した順に番号が付く）。
+% ・キーは「第1著者の姓（小文字のローマ字）＋年」：例 smith2020，yamada2019
+%   同じ著者・同じ年が重なったら末尾に a, b, … を付ける：例 xia2023a，xia2023b
+% ・英文の著者名は「姓, 名」を and でつなぐ：author = {Smith, John A. and Brown, Kate}
+% ・和文の著者名は「姓 名」を and でつなぐ：author = {山田 太郎 and 鈴木 花子}
+%   （題目に日本語を含む文献は自動で和文の書式「山田太郎，鈴木花子：…」になる）
+% ・団体名は { } で二重に囲む：author = {{IPCC}}
+% ・ページは -- でつなぐ：pages = {100--120}
+% ・題目の CO2 は CO$_2$ と書く
+%
+% ---- 文献の種類と書く項目 ----
+% 論文        @article       author, title, journal, volume, number, pages, year
+% 会議論文    @inproceedings author, title, booktitle, pages, year
+% 本          @book          author, title, publisher, year（版があれば edition）
+% 本の一部    @incollection  author, title, booktitle, publisher, pages, year
+% 学位論文    @mastersthesis author, title, type（修士論文 など）, school, year
+% 報告書      @techreport    author, title, institution, year
+% ウェブ      @online        author, title, url, year, urldate（参照日 YYYY-MM-DD）
+
+@article{gu2025,
+  author  = {Gu, Yuhang and Liu, Xuejian and Li, Yan and Lu, Hongfeng and Xu, Chenlu and Ren, Jinfeng and Chen, Guangjin and Linga, Praveen and Zhao, Jianzhong and Yin, Zhenyuan},
+  title   = {Feasibility analysis of liquid CO$_2$ injection and sequestration as hydrates in South China Sea marine sediments over 100 years},
+  journal = {Applied Energy},
+  volume  = {380},
+  pages   = {125068},
+  year    = {2025},
+  doi     = {10.1016/j.apenergy.2024.125068}
+}
+
+@article{gu2026,
+  author  = {Gu, Yuhang and Liu, Xuejian and Song, Ziyang and Xu, Chenlu and Lu, Hongfeng and Zeng, Xinyang and Li, Qingping and Yin, Zhenyuan},
+  title   = {Long-term hydrate-based CO$_2$ sequestration in South China Sea subsea sediments: Role of CO$_2$ injection modes},
+  journal = {Energy \& Fuels},
+  volume  = {40},
+  pages   = {10925--10945},
+  year    = {2026},
+  doi     = {10.1021/acs.energyfuels.6c00409}
+}
+
+@article{kimoto2010,
+  author  = {Kimoto, Sayuri and Oka, Fusao and Fushita, Tomohiko},
+  title   = {A chemo--thermo--mechanically coupled analysis of ground deformation induced by gas hydrate dissociation},
+  journal = {International Journal of Mechanical Sciences},
+  volume  = {52},
+  number  = {2},
+  pages   = {365--376},
+  year    = {2010},
+  doi     = {10.1016/j.ijmecsci.2009.10.008}
+}
+
+% PDFが研究フォルダにないため，書誌情報は要確認
+@article{kozeny1927,
+  author  = {Kozeny, Josef},
+  title   = {{\"U}ber kapillare Leitung des Wassers im Boden},
+  journal = {Sitzungsberichte der Akademie der Wissenschaften in Wien, Abteilung IIa},
+  volume  = {136},
+  pages   = {271--306},
+  year    = {1927}
+}
+
+@article{xia2024,
+  author  = {Xia, Yongqiang and Gao, Peng and Jiang, Zhibo and Fan, Qi and Wei, Rupeng and Li, Qingping and Zhang, Lunxiang and Yu, Tao and Zhao, Jiafei and Yang, Lei and Song, Yongchen},
+  title   = {Numerical simulation of CO$_2$ storage in subseabed sediments in the Shenhu Area, South China Sea: The effect of reservoir permeability anisotropy},
+  journal = {Energy \& Fuels},
+  volume  = {38},
+  number  = {11},
+  pages   = {9933--9946},
+  year    = {2024},
+  doi     = {10.1021/acs.energyfuels.4c00824}
+}
+
+% PDFは文字の読み取りが不鮮明なため，巻・号・ページは要確認
+@article{yousif1991,
+  author  = {Yousif, M. H. and Abass, H. H. and Selim, M. S. and Sloan, E. D.},
+  title   = {Experimental and theoretical investigation of methane-gas-hydrate dissociation in porous media},
+  journal = {SPE Reservoir Engineering},
+  volume  = {6},
+  number  = {1},
+  pages   = {69--76},
+  year    = {1991}
+}
+
+@article{zhang2024,
+  author  = {Zhang, Li and Wu, Bisheng and Li, Qingping and Hao, Qingshuo and Zhang, Haitao and Nie, Yuanxun},
+  title   = {A fully coupled thermal--hydro--mechanical--chemical model for simulating gas hydrate dissociation},
+  journal = {Applied Mathematical Modelling},
+  volume  = {129},
+  pages   = {88--111},
+  year    = {2024},
+  doi     = {10.1016/j.apm.2024.01.041}
+}

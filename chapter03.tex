@@ -1,0 +1,115 @@
+\documentclass[a4paper,11pt,fleqn]{ltjsreport}
+\usepackage{mypackage}
+\begin{document}
+\chapter{支配方程式}
+\vspace{-5mm}%タイトルとの空白を埋める
+\section{概要}
+
+\section{解析の前提}
+\subsection{多相混合体理論}
+地盤材料は，一般的に多相系材料に分類され，それらは基本的に土粒子，水，空気から構成される．多相材料の挙動は，\fgref{fig:ch3_model}に示すように，各相が領域全体に分布していると仮定してそれぞれの相を重ね合わせて考える多孔質媒体理論を用いて記述される．この理論を用いることで，非線形連続体力学に基づき，多相材料の支配方程式を得ることができる．
+\begin{figure}[htbp]
+  \centering
+  % TODO: 図を作ったら下の行を有効にし，仮の枠を消す
+  % \includegraphics[width=0.8\linewidth]{fig/ch3_model.pdf}
+  \fbox{\parbox[c][5cm][c]{0.8\linewidth}{\centering 【図：多孔質媒体理論の概念図（あとで差し替え）】}}
+  \caption{多孔質媒体理論の概念図}
+  \label{fig:ch3_model}
+\end{figure}
+
+総体積を $V$，そのうち相 $\alpha$（$s$：土粒子，$w$：水，$c$：液体CO$_2$，$h$：ハイドレート）が占める体積を $V_\alpha$ とすると，各相の体積分率 $n_\alpha$ は，\eqref{eq:n}のように各相の体積と総体積の比で定義される\cite{kimoto2010}．
+\begin{align}
+ n_\alpha=\frac{V_\alpha}{V},\qquad \sum_{\alpha}n_\alpha=1\qquad(\alpha=s,w,c,h)\label{eq:n}
+\end{align}
+土粒子以外の相が占める割合が間隙率 $\phi$ である．ハイドレートは固体であるが，間隙に生じるので間隙の一部として扱う\cite{kimoto2010}．
+\begin{align}
+ \phi=n_w+n_c+n_h=1-n_s
+\end{align}
+ハイドレート飽和率 $S_h$ は，間隙全体に対するハイドレートの割合とする．また，流体が占める間隙率（有効間隙率）を $\phi_f$ とし，水と液体CO$_2$の飽和率 $s_w,\ s_c$ は，流体が占める間隙に対する割合とする．
+\begin{align}
+ S_h&=\frac{n_h}{\phi},\qquad \phi_f=n_w+n_c=\phi-n_h=\phi(1-S_h)\label{eq:phif}\\
+ s_w&=\frac{n_w}{\phi_f},\qquad s_c=\frac{n_c}{\phi_f},\qquad s_w+s_c=1\label{eq:sat}
+\end{align}
+したがって，各相の体積分率は次のように書ける．
+\begin{align}
+ n_s=1-\phi,\qquad n_h=\phi S_h,\qquad n_\beta=\phi_f s_\beta=\phi(1-S_h)s_\beta\quad(\beta=w,c)\label{eq:nb}
+\end{align}
+間隙全体に対する流体の飽和率を $S_\beta=s_\beta(1-S_h)$ とおくと，$S_w+S_c+S_h=1$ となる．
+% Gu et al.\cite{gu}やXia et al.\cite{xia}の飽和率はこの $S_\beta$ に当たるので，比較の際に注意する．
+
+以下，添え字 $\alpha$ は全ての相，$\beta$ は流体相（$w,c$）を表す．
+\subsection{本研究における仮定}
+本章で用いる仮定を表\ref{tab:asm}に示す．各式の展開では，どの仮定を用いたかを番号で示す．
+\begin{table}[htbp]\centering\footnotesize
+\caption{本章で用いる仮定}\label{tab:asm}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{72mm}l>{\raggedright\arraybackslash}p{36mm}}\toprule
+番号&仮定&使う節&同じ仮定を置く文献\\\midrule
+A1&流体は水と液体CO$_2$の2相とし，CO$_2$の気相は考えない&\ref{sec:mass}&Gu et al.\cite{gu2025}，Xia et al.\cite{xia2024}\\
+A2&ハイドレートは骨格と一体となって動く&\ref{sec:mass}，\ref{sec:mech}&Kimoto et al.\cite{kimoto2010}\\
+A3&流れの計算では骨格の変形を考えない（$\bm v_s=\bm 0$）&\ref{sec:mass}--\ref{sec:solute}&Gu et al.\cite{gu2025}，Xia et al.\cite{xia2024}\\
+A4&水，土粒子，ハイドレートの密度は一定とする&\ref{sec:mass}，\ref{sec:solute}，\ref{sec:coup}&Kimoto et al.\cite{kimoto2010}\\
+A5&間隙は水圧に比例してわずかに広がる（間隙圧縮率 $c_p$）&\ref{sec:mass}&Gu et al.\cite{gu2025}\\
+A6&ハイドレートは液体CO$_2$と水から生成し，溶解CO$_2$からの生成は考えない&\ref{sec:mass}，\ref{sec:hyd}&Gu et al.\cite{gu2026}\\\addlinespace
+A7&流体の分応力は圧力だけで表す（粘性応力は無視）&\ref{sec:darcy}&Kimoto et al.\cite{kimoto2010}\\
+A8&流体の慣性と，相変化に伴う運動量の授受を無視する&\ref{sec:darcy}&Kimoto et al.\cite{kimoto2010}（慣性）\\
+A9&水と液体CO$_2$の間に働く抵抗を無視する&\ref{sec:darcy}&Kimoto et al.\cite{kimoto2010}\\
+A10&間隙を平行な円管の束とみなす&\ref{sec:darcy}，\ref{sec:hyd}&Yousif et al.\cite{yousif1991}，Kozeny\cite{kozeny1927}\\\addlinespace
+A11&生成・分解の駆動力を，フガシティーの差ではなく圧力の差で表す&\ref{sec:hyd}&Yousif et al.\cite{yousif1991}，Zhang et al.\cite{zhang2024}\\
+A12&反応面積を求めるときの浸透率に，初期値を用いる&\ref{sec:hyd}&本研究\\
+A13&生成熱は温度によらない．水の活量の対数は塩のモル分率の関数 $\ln(1-Y)$ に比例する&\ref{sec:hyd}&Gu et al.\cite{gu2025}（式の形）\\\addlinespace
+A14&同じ点にある各相の温度は等しい（局所熱平衡）&\ref{sec:energy}&Xia et al.\cite{xia2024}\\
+A15&圧力による仕事，粘性による発熱，骨格の変形による仕事，CO$_2$の溶解熱を無視する．比エンタルピーは温度だけの関数とする&\ref{sec:energy}&Xia et al.\cite{xia2024}（溶解熱）\\\addlinespace
+A16&溶質は水だけに溶け，機械的分散を無視する&\ref{sec:solute}&本研究\\
+A17&塩はハイドレートに取り込まれず，沈殿もしない&\ref{sec:solute}&本研究\\\addlinespace
+A18&骨格の変形は小さく，ゆっくり進む（微小ひずみ，準静的）&\ref{sec:mech}&Kimoto et al.\cite{kimoto2010}（準静的），Zhang et al.\cite{zhang2024}\\
+A19&間隙の平均圧を水圧で近似し，圧入中の媒体の密度の変化を無視する&\ref{sec:mech}&本研究\\
+A20&弾性は等方とし，降伏曲面は三軸圧縮側で合わせたDrucker--Prager型とする&\ref{sec:mech}&本研究\\
+\bottomrule\end{tabular}\end{table}
+
+\section{質量保存則}\label{sec:mass}
+\subsection{流体相の質量保存則}
+相 $\alpha$ の密度を $\rho_\alpha$，速度を $\bm v_\alpha$，単位体積・単位時間あたりの質量の湧き出しを $Q_\alpha$ とすると，質量保存則の一般形は次の式で表される\cite{kimoto2010}．
+\begin{align}
+ \frac{\partial(n_\alpha\rho_\alpha)}{\partial t}+\nabla\cdot(n_\alpha\rho_\alpha\bm v_\alpha)=Q_\alpha\qquad(\alpha=s,w,c,h)\label{eq:mass00}
+\end{align}
+左辺第1項は，単位体積に含まれる相 $\alpha$ の質量 $n_\alpha\rho_\alpha$ の時間変化，第2項は，流れによって単位体積から出ていく正味の質量である．
+
+流体相（$\beta=w,c$，仮定A1）について書くと
+\begin{align}
+ \frac{\partial(n_\beta\rho_\beta)}{\partial t}+\nabla\cdot(n_\beta\rho_\beta\bm v_\beta)=Q_\beta\label{eq:mass0}
+\end{align}
+となる．骨格に対する流体の相対的な流量をダルシー流束 $\bm u_\beta$ とし，骨格の速度を $\bm v_s$ とすると\cite{kimoto2010}
+\begin{align}
+ \bm u_\beta=n_\beta(\bm v_\beta-\bm v_s)\quad\Longrightarrow\quad n_\beta\bm v_\beta=\bm u_\beta+n_\beta\bm v_s\label{eq:u}
+\end{align}
+である．これを式(\ref{eq:mass0})に代入すると
+\begin{align}
+ \frac{\partial(n_\beta\rho_\beta)}{\partial t}+\nabla\cdot(\rho_\beta\bm u_\beta)+\nabla\cdot(n_\beta\rho_\beta\bm v_s)=Q_\beta\label{eq:massvs}
+\end{align}
+となる．左辺第3項は骨格の動きに伴う輸送を表す．骨格の変形を考えない（仮定A3）ので $\bm v_s=\bm 0$ とし，$n_\beta=\phi_fs_\beta$ を用いると，流体相の質量保存則は
+\begin{align}
+ \frac{\partial}{\partial t}(\phi_f\rho_\beta s_\beta)+\nabla\cdot(\rho_\beta\bm u_\beta)=Q_\beta\qquad(\beta=w,c)\label{eq:mass}
+\end{align}
+となる．これはYousif et al.\cite{yousif1991}やXia et al.\cite{xia2024}の式と同じ形である．$\bm v_s\ne\bm 0$ の場合は\ref{sec:m2h}項で扱う．
+\section{ダルシー則と流れの構成式}\label{sec:darcy}
+
+\section{ハイドレートの生成・分解と相平衡}\label{sec:hyd}
+\subsection{速度論モデルと平衡論モデル}
+
+
+\section{エネルギー保存則}\label{sec:energy}
+
+\section{溶質の質量保存}\label{sec:solute}
+\subsection{移流拡散方程式}
+
+\section{固体の運動量保存と構成則}\label{sec:mech}
+
+\subsection{骨格の変形を考慮した流体の質量保存則（\texorpdfstring{$\bm v_s\ne\bm 0$}{vs ≠ 0}）}\label{sec:m2h}
+
+\section{連成のしかた（各場の間の受け渡し，双方向連成）}\label{sec:coup}
+
+\section{数値解法（COMSOLでの実装，離散化，時間積分）}
+
+\section{まとめ}
+
+\end{document}

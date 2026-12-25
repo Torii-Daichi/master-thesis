@@ -1,0 +1,198 @@
+\ProvidesPackage{mypackage}
+
+% --- LuaLaTeX 基本設定 ---
+\usepackage{luatexja}
+\usepackage{luatexja-fontspec}
+% scale=1：和文を縮小せず，英字と同じ11ptにする（クラス既定は0.924715倍）
+\usepackage[ipaex, deluxe, scale=1]{luatexja-preset}
+\normalsize
+\setlength{\parindent}{1\zw}
+
+% --- レイアウト設定（修士論文サンプルの標準：1行全角40文字，1ページ35行） ---
+% 行送り = 17.52pt（11ptの標準）× 1.1416 ≒ 20pt
+% 余白：左右 約27.7mm，上 25mm，本文の下 約27.2mm，ページ番号の下 約18.2mm
+\linespread{1.1416}\selectfont
+\usepackage[textwidth=40\zw, lines=35, top=25mm, hcentering, footskip=9mm]{geometry}
+
+% --- 主要パッケージ ---
+\usepackage{amsmath, amssymb, bm}
+\usepackage{graphicx}
+\usepackage[font=small, labelfont=bf, compatibility=false]{caption}
+\usepackage{subcaption}
+\usepackage{booktabs} % 綺麗な表のために推奨
+\usepackage{array}    % 表の列指定 >{...}p{...} を使うため
+\usepackage{physics}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, positioning}
+
+% --- 図の仮置き ---
+% \figdummy[高さ]{説明}：図ができるまでの仮の枠（幅は本文の0.8倍，高さの既定は5cm）
+% figure 環境の中で \includegraphics の代わりに使う。\caption と \label は通常どおり書く。
+\newcommand{\figdummy}[2][5cm]{%
+  \fbox{\parbox[c][#1][c]{0.8\linewidth}{\centering 【図：#2（あとで差し替え）】}}%
+}
+% \tabdummy[高さ]{説明}：表ができるまでの仮の枠（高さの既定は3cm）
+% table 環境の中で tabular の代わりに使う。表題（\caption）は表の上に書く。
+\newcommand{\tabdummy}[2][3cm]{%
+  \fbox{\parbox[c][#1][c]{0.8\linewidth}{\centering 【表：#2（あとで差し替え）】}}%
+}
+
+% --- アルゴリズム設定 ---
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+% --- 参考文献設定 (biblatex) ---
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none,
+    maxbibnames=10,
+    date=year,
+    giveninits=true,
+    terseinits=false,
+    isbn=false,
+    url=false,
+    doi=false,
+    urldate=iso,
+    seconds=true
+]{biblatex}
+\addbibresource{bibliography.bib}
+
+% ===== 参考文献リストの書式（土木学会論文集風） =====
+% 英文：Smith, J. A., Brown, K. and Lee, M.: 題目, 雑誌名, Vol. 12, No. 3, pp. 100–120, 2020.
+% 和文：山田太郎，鈴木花子：題目，雑誌名，Vol. 75, No. 2, pp. 10–20, 2019.
+% 本　：Bear, J.: 書名, 出版社, 1972.
+
+% 題目に日本語（漢字・ひらがな・カタカナ）を含む文献を「和文」とみなし，usera=ja を付ける
+% 和文の著者名の姓と名の間の空白を詰める（「山田 太郎」も「山田, 太郎」も「山田太郎」になる）
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldsource=title, match=\regexp{[\p{Han}\p{Hiragana}\p{Katakana}]}, final]
+      \step[fieldset=usera, fieldvalue={ja}]
+      \step[fieldsource=author, match=\regexp{([\p{Han}\p{Hiragana}\p{Katakana}])\s+(?=[\p{Han}\p{Hiragana}\p{Katakana}])}, replace=\regexp{$1}]
+    }
+  }
+}
+\newcommand*{\ifjabib}[2]{\iffieldequalstr{usera}{ja}{#1}{#2}}
+\newcommand*{\bibjcomma}{\ifjabib{，}{\addcomma\space}}   % 和文は全角「，」
+\newcommand*{\bibjcolon}{\ifjabib{：}{\addcolon\space}}  % 著者名の後ろ（和文は全角「：」）
+
+% 著者名：英文は「姓, 名の頭文字」で「A, B and C」，和文は「姓名」で「A，B，C」
+% 人数が maxbibnames を超えたら，英文は「et al.」，和文は「ほか」
+\DeclareNameFormat{jsce}{%
+  \ifnumgreater{\value{listcount}}{1}
+    {\ifjabib{，}
+      {\ifnumequal{\value{listcount}}{\value{liststop}}
+        {\ifmorenames{\addcomma\space}{\space and\space}}
+        {\addcomma\space}}}
+    {}%
+  \ifjabib
+    {\namepartfamily\namepartgiven}
+    {\ifdefvoid{\namepartprefix}{}{\namepartprefix\space}%
+     \namepartfamily
+     \ifdefvoid{\namepartgiven}{}{\addcomma\space\namepartgiveni}}%
+  \ifnumequal{\value{listcount}}{\value{liststop}}
+    {\ifmorenames{\ifjabib{ほか}{\space et al\adddot}}{}}
+    {}}
+\DeclareNameAlias{author}{jsce}
+\DeclareNameAlias{editor}{jsce}
+
+\renewcommand*{\newunitpunct}{\addcomma\space}
+\DeclareFieldFormat*{title}{#1}
+\DeclareFieldFormat*{journaltitle}{#1}
+\DeclareFieldFormat*{booktitle}{#1}
+\DeclareFieldFormat*{volume}{Vol\adddot\addnbspace#1}
+\DeclareFieldFormat*{number}{No\adddot\addnbspace#1}
+\DeclareFieldFormat*{pages}{\mkpageprefix[bookpagination]{#1}}
+\DeclareFieldFormat{urldate}{(accessed #1)}
+\DeclareFieldFormat{url}{\url{#1}}
+\DeclareFieldFormat{labelnumberwidth}{#1)}
+
+% 共通部分：「著者：題目，」
+\newbibmacro*{jsce:begin}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \printnames{author}\setunit{\bibjcolon}%
+  \printfield{title}\setunit{\bibjcomma}}
+% 共通部分：「巻, 号, ページ, 年.」
+\newbibmacro*{jsce:end}{%
+  \printfield{volume}\setunit*{\addcomma\space}%
+  \printfield{number}\setunit*{\addcomma\space}%
+  \printfield{pages}\setunit*{\addcomma\space}%
+  \printfield{year}%
+  \usebibmacro{finentry}}
+
+% 論文（article）：著者：題目，雑誌名，Vol., No., pp., 年.
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{jsce:begin}%
+  \printfield{journaltitle}\setunit{\bibjcomma}%
+  \usebibmacro{jsce:end}}
+% 会議論文（inproceedings）：著者：題目，論文集名，Vol., No., pp., 年.
+\DeclareBibliographyDriver{inproceedings}{%
+  \usebibmacro{jsce:begin}%
+  \printfield{booktitle}\setunit{\bibjcomma}%
+  \usebibmacro{jsce:end}}
+% 本の一部（incollection）：著者：題目，書名，出版社，pp., 年.
+\DeclareBibliographyDriver{incollection}{%
+  \usebibmacro{jsce:begin}%
+  \printfield{booktitle}\setunit{\bibjcomma}%
+  \printlist{publisher}\setunit{\bibjcomma}%
+  \usebibmacro{jsce:end}}
+% 本（book）：著者：書名，第n版，出版社，年.
+\DeclareBibliographyDriver{book}{%
+  \usebibmacro{jsce:begin}%
+  \printfield{edition}\setunit{\bibjcomma}%
+  \printlist{publisher}\setunit{\bibjcomma}%
+  \usebibmacro{jsce:end}}
+% 学位論文（thesis）：著者：題目，種類（type に「修士論文」などと書く），大学名，年.
+\DeclareBibliographyDriver{thesis}{%
+  \usebibmacro{jsce:begin}%
+  \printfield{type}\setunit{\bibjcomma}%
+  \printlist{institution}\setunit{\bibjcomma}%
+  \usebibmacro{jsce:end}}
+% 報告書（report）：著者：題目，機関名，No., 年.
+\DeclareBibliographyDriver{report}{%
+  \usebibmacro{jsce:begin}%
+  \printlist{institution}\setunit{\bibjcomma}%
+  \usebibmacro{jsce:end}}
+% ウェブページ（online）・その他（misc）：著者：題目，発行元，URL，年（参照日）.
+\DeclareBibliographyDriver{misc}{%
+  \usebibmacro{jsce:begin}%
+  \printfield{howpublished}\setunit{\bibjcomma}%
+  \printlist{organization}\setunit{\bibjcomma}%
+  \printfield{url}\newunit
+  \printfield{year}\setunit{\space}%
+  \printurldate%
+  \usebibmacro{finentry}}
+\DeclareBibliographyAlias{online}{misc}
+
+\DeclareFieldFormat{citehyperref}{#1)}
+\DeclareFieldFormat{fieldformat}{#1)}
+
+\DeclareCiteCommand{\cite}[\mkbibsuperscript]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \printtext[citehyperref]{\printfield{labelprefix}\printfield{labelnumber}}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+\DeclareRobustCommand{\mkbibsuperscript}[1]{%
+  \unskip\kern0.1em$^{\text{#1}}$%
+}
+
+% --- ハイパーリンク設定 ---
+\usepackage[unicode, hidelinks]{hyperref} % hidelinksで青枠を消す（印刷用）
+
+% --- 目次の設定 ---
+\usepackage{tocloft}
+\setlength{\cftchapnumwidth}{4em}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+\setcounter{tocdepth}{3}
+
+% --- 独自スタイル読み込み ---
+\usepackage{master_thesis_style}

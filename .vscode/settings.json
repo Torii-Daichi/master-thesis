@@ -1,0 +1,4 @@
+{
+  // このフォルダ専用の設定：.tex ファイルを保存したら自動でビルドする
+  "latex-workshop.latex.autoBuild.run": "onSave"
+}
