@@ -91,22 +91,92 @@ A20&弾性は等方とし，降伏曲面は三軸圧縮側で合わせたDrucker
  \frac{\partial}{\partial t}(\phi_f\rho_\beta s_\beta)+\nabla\cdot(\rho_\beta\bm u_\beta)=Q_\beta\qquad(\beta=w,c)\label{eq:mass}
 \end{align}
 となる．これはYousif et al.\cite{yousif1991}やXia et al.\cite{xia2024}の式と同じ形である．$\bm v_s\ne\bm 0$ の場合は\ref{sec:m2h}項で扱う．
+
+\subsection{ハイドレートの質量保存}
+ハイドレートの単位体積あたりの生成速度を $\dot m_h$（生成で正，分解で負）とする．式(\ref{eq:mass00})で $\alpha=h$，$Q_h=\dot m_h$ とすると
+\begin{align}
+ \frac{\partial(n_h\rho_h)}{\partial t}+\nabla\cdot(n_h\rho_h\bm v_h)=\dot m_h\label{eq:hyd00}
+\end{align}
+である．ハイドレートは土骨格と一体となって動き（仮定A2），土骨格の変形は考えない（仮定A3）ので，$\bm v_h=\bm v_s=\bm 0$ となり，左辺第2項は消える．
+\begin{align}
+ \frac{\partial(n_h\rho_h)}{\partial t}=\dot m_h
+\end{align}
+となる．$n_h=\phi S_h$ であり，ハイドレートの質量を計算するときの間隙率は初期値 $\phi_0$ とし，$\rho_h$ を一定（仮定A4）とすると
+\begin{align}
+ {\ \phi_0\rho_h\frac{\partial S_h}{\partial t}=\dot m_h\ }\label{eq:hyd}
+\end{align}
+となる．空間微分を含まないので，各点で独立に解く常微分方程式である．
+% Yousif et al.\cite{yousif}やXia et al.\cite{xia}も同じ形の式を用いている．
+
+\subsection{生成・溶解による質量の受け渡し（量論比）}
+CO$_2$ハイドレートの生成・分解の反応式は次のとおりである．
+\begin{align}
+ \mathrm{CO_2}+n_{\mathrm{hy}}\,\mathrm{H_2O}\ \rightleftharpoons\ \mathrm{CO_2}\cdot n_{\mathrm{hy}}\mathrm{H_2O}\label{eq:reac}
+\end{align}
+$n_{\mathrm{hy}}$ は水和数である．ハイドレートは液体CO$_2$と水から生成するとする（仮定A6）．単位体積・単位時間あたりに $\dot N$ [mol/(m$^3$\,s)] の反応が進むとき，CO$_2$，水，ハイドレートのモル質量を $M_c,\ M_w,\ M_h$ とすると，消費されるCO$_2$の質量 $\dot m_c$，消費される水の質量 $\dot m_w$，生成するハイドレートの質量 $\dot m_h$ は
+\begin{align}
+ \dot m_c=M_c\dot N,\qquad \dot m_w=n_{\mathrm{hy}}M_w\dot N,\qquad \dot m_h=M_h\dot N,\qquad M_h=M_c+n_{\mathrm{hy}}M_w
+\end{align}
+となる．$\dot N$ を消去すると
+\begin{align}
+ \dot m_w=\frac{n_{\mathrm{hy}}M_w}{M_c}\dot m_c,\qquad \dot m_h=\dot m_c+\dot m_w=\frac{M_h}{M_c}\dot m_c\label{eq:ratio}
+\end{align}
+を得る\cite{yousif1991}\cite{xia2024}．したがって，$\dot m_c$ が決まれば残りの2つも決まる．
+
+また，液体CO$_2$が $R_{\mathrm{dis}}$ [mol/(m$^3$\,s)] で水に溶けると，質量 $M_cR_{\mathrm{dis}}$ が液体CO$_2$相から水相に移る．圧入による湧き出しを $Q_{\mathrm{inj}}$ とすると，各相の湧き出しは
+\begin{align}
+ Q_w=-\dot m_w+M_cR_{\mathrm{dis}},\qquad Q_c=-\dot m_c-M_cR_{\mathrm{dis}}+Q_{\mathrm{inj}}\label{eq:Q}
+\end{align}
+となる．$\dot m_c$ は\ref{sec:hyd}節，$R_{\mathrm{dis}}$ は\ref{sec:solute}節，$Q_{\mathrm{inj}}$ は解析条件とともに第4章で与える．
+
+\subsection{全体の質量保存と圧力の式}
+
 \section{ダルシー則と流れの構成式}\label{sec:darcy}
 
 \section{ハイドレートの生成・分解と相平衡}\label{sec:hyd}
-\subsection{速度論モデルと平衡論モデル}
+\subsection{速度論モデルと平衡モデル}
 
+\subsection{反応速度式（Kim--Bishnoi型）}
+
+\subsection{比表面積}
+
+\subsection{生成・分解の切り替え}
+
+\subsection{相平衡曲線}
+
+\subsection{塩分による平衡温度の低下}
 
 \section{エネルギー保存則}\label{sec:energy}
+\subsection{エンタルピーの収支と温度の式}
+
+\subsection{生成熱}
+
+\subsection{有効熱伝導率}
 
 \section{溶質の質量保存}\label{sec:solute}
 \subsection{移流拡散方程式}
 
-\section{固体の運動量保存と構成則}\label{sec:mech}
+\subsection{溶解\texorpdfstring{CO$_2$}{CO2}}
 
-\subsection{骨格の変形を考慮した流体の質量保存則（\texorpdfstring{$\bm v_s\ne\bm 0$}{vs ≠ 0}）}\label{sec:m2h}
+\subsection{塩と，生成による濃縮}
+
+\section{固体の運動量保存と構成則}\label{sec:mech}
+\subsection{全応力のつり合いと有効応力}
+
+\subsection{ひずみと弾性}
+
+\subsection{破壊規準とせん断硬化}
+
+\subsection{ダイレイタンシー（Roweの関係）}
+
+\subsection{ハイドレート飽和率への依存}
 
 \section{連成のしかた（各場の間の受け渡し，双方向連成）}\label{sec:coup}
+\subsection{式と未知数の対応（式が閉じていることの確認）}
+
+\subsection{各場の間の連成}
+
+\subsection{変形から流れへの連成（体積ひずみ\texorpdfstring{$\to$}{→}間隙率・浸透率）}\label{sec:m2h}
 
 \section{数値解法（COMSOLでの実装，離散化，時間積分）}
 
