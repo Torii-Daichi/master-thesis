@@ -115,7 +115,7 @@ CO$_2$ハイドレートの生成・分解の反応式は次のとおりであ�
 \begin{align}
  \mathrm{CO_2}+n_{\mathrm{hy}}\,\mathrm{H_2O}\ \rightleftharpoons\ \mathrm{CO_2}\cdot n_{\mathrm{hy}}\mathrm{H_2O}\label{eq:reac}
 \end{align}
-$n_{\mathrm{hy}}$ は水和数である．ハイドレートは液体CO$_2$と水から生成するとする（仮定A6）．単位体積・単位時間あたりに $\dot N$ [mol/(m$^3$\,s)] の反応が進むとき，CO$_2$，水，ハイドレートのモル質量を $M_c,\ M_w,\ M_h$ とすると，消費されるCO$_2$の質量 $\dot m_c$，消費される水の質量 $\dot m_w$，生成するハイドレートの質量 $\dot m_h$ は
+$n_{\mathrm{hy}}$ は水和数である．ハイドレートは液体CO$_2$と水からのみ生成し，水に溶けたCO$_2$からの生成は考えない\cite{gu2026}（仮定A6）．媒体の単位体積・単位時間あたりの反応量を $\dot N$ [mol/(m$^3\cdot$s)] とし，生成を正，分解を負とする．CO$_2$，水，ハイドレートのモル質量を $M_c,\ M_w,\ M_h$ とすると，CO$_2$の消費速度 $\dot m_c$，水の消費速度 $\dot m_w$，ハイドレートの生成速度 $\dot m_h$ [kg/(m$^3\cdot$s)] は
 \begin{align}
  \dot m_c=M_c\dot N,\qquad \dot m_w=n_{\mathrm{hy}}M_w\dot N,\qquad \dot m_h=M_h\dot N,\qquad M_h=M_c+n_{\mathrm{hy}}M_w
 \end{align}
@@ -123,9 +123,9 @@ $n_{\mathrm{hy}}$ は水和数である．ハイドレートは液体CO$_2$と�
 \begin{align}
  \dot m_w=\frac{n_{\mathrm{hy}}M_w}{M_c}\dot m_c,\qquad \dot m_h=\dot m_c+\dot m_w=\frac{M_h}{M_c}\dot m_c\label{eq:ratio}
 \end{align}
-を得る\cite{yousif1991}\cite{xia2024}．したがって，$\dot m_c$ が決まれば残りの2つも決まる．
+を得る\cite{yousif1991,xia2024}．したがって，$\dot m_c$ が決まれば残りの2つも決まる．
 
-また，液体CO$_2$が $R_{\mathrm{dis}}$ [mol/(m$^3$\,s)] で水に溶けると，質量 $M_cR_{\mathrm{dis}}$ が液体CO$_2$相から水相に移る．圧入による湧き出しを $Q_{\mathrm{inj}}$ とすると，各相の湧き出しは
+また，液体CO$_2$の一部は水に溶解する．溶解速度を $R_{\mathrm{dis}}$ [mol/(m$^3\cdot$s)] とし，溶解を正，析出を負とすると，単位体積・単位時間あたり $M_cR_{\mathrm{dis}}$ の質量が液体CO$_2$相から水相に移る\cite{inui2011}．圧入による液体CO$_2$の湧き出しを $Q_{\mathrm{inj}}$ [kg/(m$^3\cdot$s)] とすると，各相の湧き出しは
 \begin{align}
  Q_w=-\dot m_w+M_cR_{\mathrm{dis}},\qquad Q_c=-\dot m_c-M_cR_{\mathrm{dis}}+Q_{\mathrm{inj}}\label{eq:Q}
 \end{align}
@@ -268,7 +268,7 @@ $P_0,\ \lambda,\ S_{wr}$ は材料定数である．
 
 \subsection{相対浸透率とハイドレートによる浸透率の低下 文章×，図×}\label{sec:kred}
 \subsubsection{相対浸透率}
-水と液体CO$_2$が間隙を分け合うと，それぞれの流路は狭くなる．この効果を，有効飽和率のべき乗で表す\cite{gu2026}\cite{xia2024}．
+水と液体CO$_2$が間隙を分け合うと，それぞれの流路は狭くなる．この効果を，有効飽和率のべき乗で表す\cite{gu2026,xia2024}．
 \begin{align}
  k_{rw}=S_e^{\,n_{rw}},\qquad k_{rc}=\left(\frac{s_c-S_{cr}}{1-S_{cr}}\right)^{n_{rc}}\label{eq:kr}
 \end{align}
@@ -311,7 +311,7 @@ $S_{cr}$ は液体CO$_2$の残留飽和率で，$s_c\le S_{cr}$ では $k_{rc}=0
 \begin{align}
  \frac{K}{K_0}=\frac{\{\phi_0(1-S_h)\}^3/(2A_s^2)}{\phi_0^3/(2A_s^2)}=(1-S_h)^3
 \end{align}
-となる．実際には，ハイドレートが土粒子の表面につくか，間隙の中央にできるかによって濡れ面積の変わり方が異なるため，指数を $N_K$ として一般化した次の式を用いる\cite{kimoto2010}\cite{xia2024}．
+となる．実際には，ハイドレートが土粒子の表面につくか，間隙の中央にできるかによって濡れ面積の変わり方が異なるため，指数を $N_K$ として一般化した次の式を用いる\cite{kimoto2010,xia2024}．
 \begin{align}
  K=K_0(1-S_h)^{N_K}\label{eq:kred}
 \end{align}
@@ -344,7 +344,7 @@ Kim et al.\cite{kim1987}は，メタンハイドレートの分解実験をも�
 \end{align}
 $N_h$ はハイドレートの物質量，$k_0$ は固有速度定数，$E_a$ は活性化エネルギー，$\mathcal R$ は気体定数である．この式を，次の手順で本研究の形に直す．
 
-第一に，生成にも用いるため符号を逆にする\cite{yu2016}\cite{xia2024}．第二に，単位体積あたりの反応速度 $\dot N$ とするため，$A_p$ を媒体の単位体積あたりの反応面積 $A_s$ に置き換える．
+第一に，生成にも用いるため符号を逆にする\cite{yu2016,xia2024}．第二に，単位体積あたりの反応速度 $\dot N$ とするため，$A_p$ を媒体の単位体積あたりの反応面積 $A_s$ に置き換える．
 \begin{align}
  \dot N=k_f\,A_s\,(f-f_e)
 \end{align}

@@ -71,6 +71,7 @@
     backend=biber,
     style=numeric,
     sorting=none,
+    sortcites=true,   % 1つの \cite{a,b} の中では番号の小さい順に並べる
     maxbibnames=10,
     date=year,
     giveninits=true,
@@ -194,6 +195,8 @@
 \DeclareFieldFormat{citehyperref}{#1)}
 \DeclareFieldFormat{fieldformat}{#1)}
 
+% 複数の文献は \cite{a,b} とまとめて書く（番号の小さい順に「3),10)」と並ぶ）
+\renewcommand*{\multicitedelim}{\addcomma}
 \DeclareCiteCommand{\cite}[\mkbibsuperscript]
   {\usebibmacro{prenote}}
   {\usebibmacro{citeindex}%
