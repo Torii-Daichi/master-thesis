@@ -25,7 +25,28 @@
 \usepackage{titlesec}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, positioning}
+\usetikzlibrary{shapes.geometric, positioning, arrows.meta}
+\usepackage{pgfplots}  % tikz の中でグラフを描く（axis 環境）
+\pgfplotsset{compat=1.18}
+
+% --- 式の出典の表（srcbox）と，執筆メモ（memo） ---
+\usepackage[most]{tcolorbox}
+% srcbox：節の終わりに置く「式・仮定・参考文献の対応」の表を囲む枠
+\newtcolorbox{srcbox}{breakable, enhanced, colback=white, colframe=black!50,
+  boxrule=0.4pt, arc=0pt, left=2pt, right=2pt, top=2pt, bottom=2pt,
+  fontupper=\footnotesize, title={式と参考文献の対応}, fonttitle=\footnotesize\bfseries,
+  coltitle=black, colbacktitle=black!8}
+% memo：執筆中のメモ（提出前に消す）。下の \showmemotrue を \showmemofalse にすると全部消える
+\newif\ifshowmemo
+\showmemotrue
+\ifshowmemo
+  \newtcolorbox{memo}{breakable, colback=yellow!10, colframe=orange!70!black,
+    boxrule=0.4pt, arc=0pt, left=2pt, right=2pt, top=2pt, bottom=2pt,
+    fontupper=\small, title={メモ（提出前に消す）}, fonttitle=\small\bfseries}
+\else
+  \usepackage{comment}
+  \excludecomment{memo}
+\fi
 
 % --- 図の仮置き ---
 % \figdummy[高さ]{説明}：図ができるまでの仮の枠（幅は本文の0.8倍，高さの既定は5cm）

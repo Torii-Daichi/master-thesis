@@ -12,13 +12,13 @@
 % ・題目の CO2 は CO$_2$ と書く
 %
 % ---- 文献の種類と書く項目 ----
-% 論文        @article       author, title, journal, volume, number, pages, year
-% 会議論文    @inproceedings author, title, booktitle, pages, year
-% 本          @book          author, title, publisher, year（版があれば edition）
-% 本の一部    @incollection  author, title, booktitle, publisher, pages, year
-% 学位論文    @mastersthesis author, title, type（修士論文 など）, school, year
-% 報告書      @techreport    author, title, institution, year
-% ウェブ      @online        author, title, url, year, urldate（参照日 YYYY-MM-DD）
+% 論文        % 書誌情報は要確認（PDFが研究フォルダにない）
+@book{bear1972,
+  author    = {Bear, Jacob},
+  title     = {Dynamics of Fluids in Porous Media},
+  publisher = {American Elsevier},
+  year      = {1972}
+}
 
 @article{gu2025,
   author  = {Gu, Yuhang and Liu, Xuejian and Li, Yan and Lu, Hongfeng and Xu, Chenlu and Ren, Jinfeng and Chen, Guangjin and Linga, Praveen and Zhao, Jianzhong and Yin, Zhenyuan},
@@ -29,7 +29,6 @@
   year    = {2025},
   doi     = {10.1016/j.apenergy.2024.125068}
 }
-
 @article{gu2026,
   author  = {Gu, Yuhang and Liu, Xuejian and Song, Ziyang and Xu, Chenlu and Lu, Hongfeng and Zeng, Xinyang and Li, Qingping and Yin, Zhenyuan},
   title   = {Long-term hydrate-based CO$_2$ sequestration in South China Sea subsea sediments: Role of CO$_2$ injection modes},
@@ -38,6 +37,25 @@
   pages   = {10925--10945},
   year    = {2026},
   doi     = {10.1021/acs.energyfuels.6c00409}
+}
+@article{ishihara1975,
+  author  = {Ishihara, Kenji and Tatsuoka, Fumio and Yasuda, Susumu},
+  title   = {Undrained deformation and liquefaction of sand under cyclic stresses},
+  journal = {Soils and Foundations},
+  volume  = {15},
+  number  = {1},
+  pages   = {29--44},
+  year    = {1975}
+}
+
+@article{kim1987,
+  author  = {Kim, H. C. and Bishnoi, P. R. and Heidemann, R. A. and Rizvi, S. S. H.},
+  title   = {Kinetics of methane hydrate decomposition},
+  journal = {Chemical Engineering Science},
+  volume  = {42},
+  number  = {7},
+  pages   = {1645--1653},
+  year    = {1987}
 }
 
 @article{kimoto2010,
@@ -50,6 +68,13 @@
   year    = {2010},
   doi     = {10.1016/j.ijmecsci.2009.10.008}
 }
+@mastersthesis{konishi2017,
+  author  = {小西 陽太},
+  title   = {CO$_2$ハイドレート含有砂試料の時間依存性挙動とそのモデル化},
+  type    = {修士論文},
+  school  = {京都大学},
+  year    = {2017}
+}
 
 % PDFが研究フォルダにないため，書誌情報は要確認
 @article{kozeny1927,
@@ -59,6 +84,71 @@
   volume  = {136},
   pages   = {271--306},
   year    = {1927}
+}
+% 書誌情報は要確認（PDFが研究フォルダにない）
+@article{millington1961,
+  author  = {Millington, R. J. and Quirk, J. P.},
+  title   = {Permeability of porous solids},
+  journal = {Transactions of the Faraday Society},
+  volume  = {57},
+  pages   = {1200--1207},
+  year    = {1961}
+}
+
+@article{rowe1962,
+  author  = {Rowe, P. W.},
+  title   = {The stress-dilatancy relation for static equilibrium of an assembly of particles in contact},
+  journal = {Proceedings of the Royal Society of London. Series A},
+  volume  = {269},
+  number  = {1339},
+  pages   = {500--527},
+  year    = {1962}
+}
+
+% ページは要確認（PDFにページ番号がない）
+@incollection{schanz1999,
+  author    = {Schanz, T. and Vermeer, P. A. and Bonnier, P. G.},
+  title     = {The hardening soil model: Formulation and verification},
+  booktitle = {Beyond 2000 in Computational Geotechnics -- 10 Years of PLAXIS},
+  publisher = {Balkema},
+  pages     = {281--296},
+  year      = {1999}
+}
+
+% PDFは文字を読み取れないため，版・年は要確認
+@book{sloan2007,
+  author    = {Sloan, E. Dendy and Koh, Carolyn A.},
+  title     = {Clathrate Hydrates of Natural Gases},
+  edition   = {3},
+  publisher = {CRC Press},
+  year      = {2007}
+}
+
+@article{spycher2005,
+  author  = {Spycher, Nicolas and Pruess, Karsten},
+  title   = {CO$_2$-H$_2$O mixtures in the geological sequestration of CO$_2$. II. Partitioning in chloride brines at 12--100$^\circ$C and up to 600 bar},
+  journal = {Geochimica et Cosmochimica Acta},
+  volume  = {69},
+  pages   = {3309--3320},
+  year    = {2005}
+}
+
+% 書誌情報は要確認（PDFが研究フォルダにない）
+@book{terzaghi1943,
+  author    = {Terzaghi, Karl},
+  title     = {Theoretical Soil Mechanics},
+  publisher = {John Wiley \& Sons},
+  year      = {1943}
+}
+
+@article{vangenuchten1980,
+  author  = {van Genuchten, M. Th.},
+  title   = {A closed-form equation for predicting the hydraulic conductivity of unsaturated soils},
+  journal = {Soil Science Society of America Journal},
+  volume  = {44},
+  number  = {5},
+  pages   = {892--898},
+  year    = {1980}
 }
 
 @article{xia2024,
@@ -71,7 +161,6 @@
   year    = {2024},
   doi     = {10.1021/acs.energyfuels.4c00824}
 }
-
 % PDFは文字の読み取りが不鮮明なため，巻・号・ページは要確認
 @article{yousif1991,
   author  = {Yousif, M. H. and Abass, H. H. and Selim, M. S. and Sloan, E. D.},
@@ -81,6 +170,14 @@
   number  = {1},
   pages   = {69--76},
   year    = {1991}
+}
+@article{yu2016,
+  author  = {Yu, Tao and Sato, Toru and Nakashima, Takuya and Inui, Masayuki and Oyama, Hiroyuki},
+  title   = {An integrated model for CO$_2$ hydrate formation in sand sediments for sub-seabed CO$_2$ storage},
+  journal = {International Journal of Greenhouse Gas Control},
+  volume  = {52},
+  pages   = {250--269},
+  year    = {2016}
 }
 
 @article{zhang2024,

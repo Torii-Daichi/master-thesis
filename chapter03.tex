@@ -3,9 +3,9 @@
 \begin{document}
 \chapter{支配方程式}
 \vspace{-5mm}%タイトルとの空白を埋める
-\section{概要}
+\section{概要 文章×，図×}
 
-\section{解析の前提}
+\section{解析の前提 文章×，図×}
 \subsection{多相混合体理論 文章○，図×}
 地盤材料は，一般的に多相系材料に分類され，それらは基本的に土粒子，水，空気から構成される．多相材料の挙動は，\fgref{fig:ch3_model}に示すように，各相が領域全体に分布していると仮定してそれぞれの相を重ね合わせて考える多孔質媒体理論を用いて記述される．この理論を用いることで，非線形連続体力学に基づき，多相材料の支配方程式を得ることができる．
 \begin{figure}[htbp]
@@ -35,7 +35,7 @@
  n_s=1-\phi,\qquad n_h=\phi S_h,\qquad n_\beta=\phi_f s_\beta=\phi(1-S_h)s_\beta\quad(\beta=w,c)\label{eq:nb}
 \end{align}
 間隙全体に対する流体の飽和率を $S_\beta=s_\beta(1-S_h)$ とおくと，$S_w+S_c+S_h=1$ となる．
-% Gu et al.\cite{gu}やXia et al.\cite{xia}の飽和率はこの $S_\beta$ に当たるので，比較の際に注意する．
+% Gu et al.\cite{gu2026}やXia et al.\cite{xia2024}の飽和率はこの $S_\beta$ に当たるので，比較の際に注意する．
 
 以下，添え字 $\alpha$ は全ての相，$\beta$ は流体相（$w,c$）を表す．
 \subsection{本研究における仮定 文章×，図×}
@@ -66,8 +66,8 @@ A19&間隙の平均圧を水圧で近似し，圧入中の媒体の密度の変�
 A20&弾性は等方とし，降伏曲面は三軸圧縮側で合わせたDrucker--Prager型とする&\ref{sec:mech}&本研究\\
 \bottomrule\end{tabular}\end{table}
 
-\section{質量保存則}\label{sec:mass}
-\subsection{流体相の質量保存則 文章×，図×}
+\section{質量保存則 文章×，図×}\label{sec:mass}
+\subsection{流体相の質量保存則 文章○，図×}
 相 $\alpha$ の密度を $\rho_\alpha$，速度を $\bm v_\alpha$，単位体積・単位時間あたりの質量の湧き出しを $Q_\alpha$ とすると，質量保存則の一般形は次の式で表される\cite{kimoto2010}．
 \begin{align}
  \frac{\partial(n_\alpha\rho_\alpha)}{\partial t}+\nabla\cdot(n_\alpha\rho_\alpha\bm v_\alpha)=Q_\alpha\qquad(\alpha=s,w,c,h)\label{eq:mass00}
@@ -90,23 +90,25 @@ A20&弾性は等方とし，降伏曲面は三軸圧縮側で合わせたDrucker
 \begin{align}
  \frac{\partial}{\partial t}(\phi_f\rho_\beta s_\beta)+\nabla\cdot(\rho_\beta\bm u_\beta)=Q_\beta\qquad(\beta=w,c)\label{eq:mass}
 \end{align}
-となる．これはYousif et al.\cite{yousif1991}やXia et al.\cite{xia2024}の式と同じ形である．$\bm v_s\ne\bm 0$ の場合は\ref{sec:m2h}項で扱う．
+となる．$\bm v_s\ne\bm 0$ の場合は\ref{sec:m2h}項で扱う．
+%これはYousif et al.\cite{yousif1991}やXia et al.\cite{xia2024}の式と同じ形である．$\bm v_s\ne\bm 0$ の場合は\ref{sec:m2h}項で扱う．
 
-\subsection{ハイドレートの質量保存 文章×，図×}
+\subsection{ハイドレートの質量保存 文章○，図×}
 ハイドレートの単位体積あたりの生成速度を $\dot m_h$（生成で正，分解で負）とする．式(\ref{eq:mass00})で $\alpha=h$，$Q_h=\dot m_h$ とすると
 \begin{align}
  \frac{\partial(n_h\rho_h)}{\partial t}+\nabla\cdot(n_h\rho_h\bm v_h)=\dot m_h\label{eq:hyd00}
 \end{align}
-である．ハイドレートは土骨格と一体となって動き（仮定A2），土骨格の変形は考えない（仮定A3）ので，$\bm v_h=\bm v_s=\bm 0$ となり，左辺第2項は消える．
-\begin{align}
- \frac{\partial(n_h\rho_h)}{\partial t}=\dot m_h
-\end{align}
-となる．$n_h=\phi S_h$ であり，ハイドレートの質量を計算するときの間隙率は初期値 $\phi_0$ とし，$\rho_h$ を一定（仮定A4）とすると
-\begin{align}
- {\ \phi_0\rho_h\frac{\partial S_h}{\partial t}=\dot m_h\ }\label{eq:hyd}
-\end{align}
+である．ハイドレートは土粒子とともに移動するものとし（仮定~A2），その密度 $\rho_\mathrm{h}$ は一定とする．
+本研究ではハイドレートを間隙を占める相として扱い，全間隙率 $\phi$ をハイドレートを含めて定義しているため，
+ハイドレートの生成・分解によって $\phi$ は変化しない．
+さらに，骨格の変形による間隙率の変化を考慮しないため，$\phi$ は初期値 $\phi_0$ に等しく，時間によらず一定となる．
+以上より，ハイドレートの質量保存則は次式で表される．
+\begin{equation}
+  \phi_0 \rho_\mathrm{h} \frac{\partial S_\mathrm{h}}{\partial t} = \dot{m}_\mathrm{h}
+  \label{eq:mass_hydrate}
+\end{equation}
 となる．空間微分を含まないので，各点で独立に解く常微分方程式である．
-% Yousif et al.\cite{yousif}やXia et al.\cite{xia}も同じ形の式を用いている．
+% Yousif et al.\cite{yousif1991}やXia et al.\cite{xia2024}も同じ形の式を用いている．
 
 \subsection{生成・溶解による質量の受け渡し（量論比） 文章×，図×}
 CO$_2$ハイドレートの生成・分解の反応式は次のとおりである．
@@ -129,57 +131,909 @@ $n_{\mathrm{hy}}$ は水和数である．ハイドレートは液体CO$_2$と�
 \end{align}
 となる．$\dot m_c$ は\ref{sec:hyd}節，$R_{\mathrm{dis}}$ は\ref{sec:solute}節，$Q_{\mathrm{inj}}$ は解析条件とともに第4章で与える．
 
-\subsection{全体の質量保存と圧力の式 文章×，図×}
+\subsection{全体の質量保存と圧力の式 文章×，図×}\label{sec:peq}
+式(\ref{eq:mass})を $\beta=w$ と $\beta=c$ について足し合わせる．湧き出しの和は，式(\ref{eq:Q})と式(\ref{eq:ratio})から
+\begin{align}
+ Q_w+Q_c=-(\dot m_w+\dot m_c)+Q_{\mathrm{inj}}=-\dot m_h+Q_{\mathrm{inj}}
+\end{align}
+となり，溶解の項は相の間の受け渡しなので打ち消し合う．よって，流体全体の質量保存則は
+\begin{align}
+ \frac{\partial}{\partial t}\bigl\{\phi_f(\rho_ws_w+\rho_cs_c)\bigr\}+\nabla\cdot(\rho_w\bm u_w+\rho_c\bm u_c)=-\dot m_h+Q_{\mathrm{inj}}\label{eq:total}
+\end{align}
+となる．本研究では，式(\ref{eq:total})から水圧 $p$ を，式(\ref{eq:mass})の $\beta=c$ の式から液体CO$_2$の飽和率 $s_c$ を求める．水相の式は，この2式の差として満たされる．
 
-\section{ダルシー則と流れの構成式}\label{sec:darcy}
+次に，圧力が何によって変わるかを調べるため，式(\ref{eq:mass})を圧力の式に変形する．蓄積項を積の微分で展開し，両辺を $\rho_\beta$ で割ると
+\begin{align}
+ s_\beta\frac{\partial\phi_f}{\partial t}+\phi_f\frac{\partial s_\beta}{\partial t}+\frac{\phi_fs_\beta}{\rho_\beta}\frac{\partial\rho_\beta}{\partial t}+\frac{1}{\rho_\beta}\nabla\cdot(\rho_\beta\bm u_\beta)=\frac{Q_\beta}{\rho_\beta}
+\end{align}
+となる．$\beta=w,c$ について足し，$s_w+s_c=1$ とその時間微分 $\partial s_w/\partial t+\partial s_c/\partial t=0$ を用いると，飽和率の時間微分が消えて
+\begin{align}
+ \frac{\partial\phi_f}{\partial t}+\phi_f\sum_\beta\frac{s_\beta}{\rho_\beta}\frac{\partial\rho_\beta}{\partial t}+\sum_\beta\frac{1}{\rho_\beta}\nabla\cdot(\rho_\beta\bm u_\beta)=\sum_\beta\frac{Q_\beta}{\rho_\beta}\label{eq:p1}
+\end{align}
+を得る．間隙は水圧に比例してわずかに広がる（仮定A5）とし，間隙圧縮率を $c_p$ として
+\begin{align}
+ \phi_f=\phi_0\{1+c_p(p-p_{\mathrm{init}})\}(1-S_h)\label{eq:cp}
+\end{align}
+とおく．この式を時間で微分すると
+\begin{align}
+ \frac{\partial\phi_f}{\partial t}=\phi_0(1-S_h)c_p\frac{\partial p}{\partial t}-\phi_0\{1+c_p(p-p_{\mathrm{init}})\}\frac{\partial S_h}{\partial t}
+\end{align}
+となる．$c_p(p-p_{\mathrm{init}})\ll1$ であるから，式(\ref{eq:mass_hydrate})を用いて
+\begin{align}
+ \frac{\partial\phi_f}{\partial t}\simeq\phi_fc_p\frac{\partial p}{\partial t}-\phi_0\frac{\partial S_h}{\partial t}=\phi_fc_p\frac{\partial p}{\partial t}-\frac{\dot m_h}{\rho_h}\label{eq:dphif}
+\end{align}
+となる．水の密度は一定（仮定A4）とし，液体CO$_2$の圧縮率を $\beta_c=\rho_c^{-1}(\partial\rho_c/\partial p)$ とする．温度と毛管圧の変化によるCO$_2$の密度の変化，および密度の空間変化を無視すると，式(\ref{eq:p1})は
+\begin{align}
+ \phi_f(c_p+s_c\beta_c)\frac{\partial p}{\partial t}+\nabla\cdot(\bm u_w+\bm u_c)=\frac{\dot m_h}{\rho_h}-\frac{\dot m_w}{\rho_w}-\frac{\dot m_c}{\rho_c}+M_cR_{\mathrm{dis}}\left(\frac{1}{\rho_w}-\frac{1}{\rho_c}\right)+\frac{Q_{\mathrm{inj}}}{\rho_c}\label{eq:peq}
+\end{align}
+となる．右辺の最初の3項は，生成したハイドレートの体積と，消費された流体の体積の差である．式(\ref{eq:ratio})を用いて反応の物質量 $\dot m_c/M_c$ でまとめると
+\begin{align}
+ \frac{\dot m_h}{\rho_h}-\frac{\dot m_w}{\rho_w}-\frac{\dot m_c}{\rho_c}=\frac{\dot m_c}{M_c}\,\Delta V,\qquad
+ \Delta V=\frac{M_h}{\rho_h}-\frac{n_{\mathrm{hy}}M_w}{\rho_w}-\frac{M_c}{\rho_c}\label{eq:dV}
+\end{align}
+となる．$\Delta V$ は反応1\,mol あたりの体積変化である．液体CO$_2$と水からハイドレートが生成するときは体積が減る（$\Delta V<0$）ので，生成そのものは圧力を下げる向きに働く．生成に伴って圧入点の圧力が上がるのは，間隙の閉塞により浸透率が下がる（\ref{sec:kred}項）ためである．なお，式(\ref{eq:peq})は理解のための近似形であり，数値計算では近似を含まない式(\ref{eq:total})を解く．
 
-\section{ハイドレートの生成・分解と相平衡（C）}\label{sec:hyd}
-\subsection{速度論モデルと平衡モデル 文章×，図×}
+\begin{srcbox}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}p{72mm}@{}}
+内容（式）&仮定&参考文献\\\midrule
+質量保存則の一般形 (\ref{eq:mass00})&--&Kimoto et al.\cite{kimoto2010} 式(7)(8)\\
+ダルシー流束の定義 (\ref{eq:u})&--&Kimoto et al.\cite{kimoto2010} 式(9)\\
+流体相 (\ref{eq:mass})&A1，A3&Yousif et al.\cite{yousif1991} 式(1)(2)，Xia et al.\cite{xia2024} 式(1)\\
+ハイドレート (\ref{eq:mass_hydrate})&A2，A3，A4&Yousif et al.\cite{yousif1991} 式(3)，Xia et al.\cite{xia2024} 式(2)\\
+量論比 (\ref{eq:ratio})&A6&Yousif et al.\cite{yousif1991} 式(4)(5)，Xia et al.\cite{xia2024} 式(6)(7)\\
+全体の質量保存 (\ref{eq:total})&A1，A3&式(\ref{eq:mass})の和（本研究で整理）\\
+圧力の式 (\ref{eq:peq})&A3，A4，A5&式(\ref{eq:mass})を変形（本研究で整理）
+\end{tabular}
+\end{srcbox}
 
-\subsection{反応速度式（Kim--Bishnoi型） 文章×，図×}
+\section{ダルシー則と流れの構成式 文章×，図×}\label{sec:darcy}
+\subsection{流体の運動量保存からダルシー則へ 文章×，図×}\label{sec:mom}
+相 $\alpha$ について，運動量保存則の一般形は次の式で表される．
+\begin{align}
+ \frac{\partial(n_\alpha\rho_\alpha\bm v_\alpha)}{\partial t}+\nabla\cdot(n_\alpha\rho_\alpha\bm v_\alpha\otimes\bm v_\alpha)=\nabla\cdot\bm\sigma_\alpha+n_\alpha\rho_\alpha\bm g+\bm P_\alpha+Q_\alpha\bm v_\alpha\label{eq:mom00}
+\end{align}
+左辺は運動量の時間変化と流れによる輸送，右辺は順に，相 $\alpha$ が受けもつ応力（分応力）$\bm\sigma_\alpha$，重力，他の相から受ける力（相互作用力）$\bm P_\alpha$，質量の湧き出しがもち込む運動量である．左辺を積の微分で展開すると
+\begin{align}
+ \text{（左辺）}=n_\alpha\rho_\alpha\left(\frac{\partial\bm v_\alpha}{\partial t}+\bm v_\alpha\cdot\nabla\bm v_\alpha\right)+\bm v_\alpha\left\{\frac{\partial(n_\alpha\rho_\alpha)}{\partial t}+\nabla\cdot(n_\alpha\rho_\alpha\bm v_\alpha)\right\}
+\end{align}
+となる．中括弧の中は，質量保存則(\ref{eq:mass00})から $Q_\alpha$ に等しいので，右辺の最後の項と打ち消し合う．物質微分を $D/Dt$ と書くと，流体相 $\beta$ について
+\begin{align}
+ n_\beta\rho_\beta\frac{D\bm v_\beta}{Dt}=\nabla\cdot\bm\sigma_\beta+n_\beta\rho_\beta\bm g+\bm P_\beta\qquad(\beta=w,c)\label{eq:mom}
+\end{align}
+となる\cite{kimoto2010}．湧き出す質量は相 $\alpha$ と同じ速度をもつとし，異なる速度の相から移ることによる運動量の授受は無視した（仮定A8）．
 
-\subsection{比表面積 文章×，図×}
+流体の分応力は粘性による分を無視し（仮定A7），体積分率と圧力 $p_\beta$ を用いて\cite{kimoto2010}
+\begin{align}
+ \bm\sigma_\beta=-n_\beta p_\beta\bm I\quad\Longrightarrow\quad\nabla\cdot\bm\sigma_\beta=-n_\beta\nabla p_\beta-p_\beta\nabla n_\beta\label{eq:ps}
+\end{align}
+と表される．相互作用力は，間隙の壁が流体を押す力と，流れに対する抵抗力の和とする．
+\begin{align}
+ \bm P_\beta=p_\beta\nabla n_\beta-D_\beta(\bm v_\beta-\bm v_s),\qquad D_\beta=\frac{n_\beta^2\mu_\beta}{Kk_{r\beta}}\label{eq:P}
+\end{align}
+ここで，$\mu_\beta$ は粘度，$K$ は浸透率，$k_{r\beta}$ は相対浸透率である．$D_\beta$ は，Kimoto et al.\cite{kimoto2010}が透水係数 $k_\beta$ を用いて $D_\beta=n_\beta^2\rho_\beta g/k_\beta$ と表したものに，$k_\beta=Kk_{r\beta}\rho_\beta g/\mu_\beta$ を代入した形である．水と液体CO$_2$の間に働く抵抗は無視した（仮定A9）．第1項は，流れのない状態（$\bm v_\beta=\bm v_s$）で静水圧分布 $\nabla p_\beta=\rho_\beta\bm g$ が成り立つために必要な項である．Kimoto et al.\cite{kimoto2010}は，体積分率の空間微分を無視することでこの項を省いているが，ここでは無視せずに導く．式(\ref{eq:ps})と式(\ref{eq:P})を式(\ref{eq:mom})に代入すると，$p_\beta\nabla n_\beta$ が打ち消し合い
+\begin{align}
+ n_\beta\rho_\beta\frac{D\bm v_\beta}{Dt}=-n_\beta\nabla p_\beta+n_\beta\rho_\beta\bm g-\frac{n_\beta^2\mu_\beta}{Kk_{r\beta}}(\bm v_\beta-\bm v_s)\label{eq:mom2}
+\end{align}
+となる．
 
-\subsection{生成・分解の切り替え 文章×，図×}
+左辺は流体の慣性を表す．慣性と粘性の大きさの比は，間隙の代表径を $d$ として，レイノルズ数
+\begin{align}
+ Re=\frac{\rho_\beta\,|\bm u_\beta|\,d}{\mu_\beta}
+\end{align}
+で表され，$Re$ が十分に小さい流れでは慣性を無視できる\cite{bear1972}（仮定A8）．式(\ref{eq:mom2})の左辺を0とし，両辺を $n_\beta$ で割って整理すると
+\begin{align}
+ \frac{n_\beta\mu_\beta}{Kk_{r\beta}}(\bm v_\beta-\bm v_s)=-(\nabla p_\beta-\rho_\beta\bm g)
+\end{align}
+となる．左辺の $n_\beta(\bm v_\beta-\bm v_s)$ はダルシー流束 $\bm u_\beta$（式(\ref{eq:u})）そのものである．重力加速度を $\bm g=-g\bm e_z$（$\bm e_z$ は鉛直上向きの単位ベクトル）と書くと，二相流のダルシー則が得られる\cite{bear1972}．
+\begin{align}
+ \bm u_\beta=-\frac{Kk_{r\beta}}{\mu_\beta}\left(\nabla p_\beta+\rho_\beta g\,\bm e_z\right)\qquad(\beta=w,c)\label{eq:darcy}
+\end{align}
+軸対称の成分で書くと次のようになる．
+\begin{align}
+ u_{\beta,r}=-\frac{Kk_{r\beta}}{\mu_\beta}\frac{\partial p_\beta}{\partial r},\qquad
+ u_{\beta,z}=-\frac{Kk_{r\beta}}{\mu_\beta}\left(\frac{\partial p_\beta}{\partial z}+\rho_\beta g\right)
+\end{align}
+周囲の水が静水圧分布（$\nabla p=-\rho_wg\,\bm e_z$）にあり，毛管圧が一様であるとすると，液体CO$_2$の流束は
+\begin{align}
+ \bm u_c=\frac{Kk_{rc}}{\mu_c}(\rho_w-\rho_c)g\,\bm e_z
+\end{align}
+となる．$\rho_w>\rho_c$ なので上向きである．すなわち，液体CO$_2$の浮力による上昇は，式(\ref{eq:darcy})に含まれている．
+
+\subsection{毛管圧 文章×，図×}
+水と液体CO$_2$の界面は曲がっており，その両側で圧力が異なる．この圧力差が毛管圧 $P_c$ である．
+\begin{align}
+ p_w=p,\qquad p_c=p+P_c\label{eq:pcdef}
+\end{align}
+半径 $r_p$ の円管の中の界面を考えると，圧力差による力と，管壁に沿って働く界面張力 $\gamma$ がつり合うので，接触角を $\vartheta$ として
+\begin{align}
+ P_c\,\pi r_p^2=2\pi r_p\gamma\cos\vartheta\quad\Longrightarrow\quad P_c=\frac{2\gamma\cos\vartheta}{r_p}
+\end{align}
+となる（ヤング--ラプラスの式）．水は細い間隙に残りやすいので，水の飽和率が下がるほど $r_p$ は小さくなり，$P_c$ は大きくなる．この関係を，van Genuchten\cite{vangenuchten1980}は毛管圧の水頭 $h_c=P_c/(\rho_wg)$ を用いて
+\begin{align}
+ S_e=\left\{1+(\alpha_vh_c)^{n}\right\}^{-m},\qquad m=1-\frac1n\label{eq:vg}
+\end{align}
+と表した．$\alpha_v,\ n,\ m$ は材料定数，$S_e$ は残留飽和率 $S_{wr}$ を除いた水の有効飽和率である．
+\begin{align}
+ S_e=\frac{s_w-S_{wr}}{1-S_{wr}}\label{eq:se}
+\end{align}
+式(\ref{eq:vg})を $h_c$ について解く．両辺を $-1/m$ 乗し，1を引いて $1/n$ 乗すると，$1/n=1-m$ であるから
+\begin{align}
+ S_e^{-1/m}=1+(\alpha_vh_c)^n\quad\Longrightarrow\quad\alpha_vh_c=\left(S_e^{-1/m}-1\right)^{1/n}=\left(S_e^{-1/m}-1\right)^{1-m}
+\end{align}
+となる．$P_0=\rho_wg/\alpha_v$，$\lambda=m$ とおくと，Gu et al.\cite{gu2026}が用いている次の式が得られる．
+\begin{align}
+ P_c=P_0\left(S_e^{-1/\lambda}-1\right)^{1-\lambda}\label{eq:pc}
+\end{align}
+$P_0,\ \lambda,\ S_{wr}$ は材料定数である．
+
+\subsection{相対浸透率とハイドレートによる浸透率の低下 文章×，図×}\label{sec:kred}
+\subsubsection{相対浸透率}
+水と液体CO$_2$が間隙を分け合うと，それぞれの流路は狭くなる．この効果を，有効飽和率のべき乗で表す\cite{gu2026}\cite{xia2024}．
+\begin{align}
+ k_{rw}=S_e^{\,n_{rw}},\qquad k_{rc}=\left(\frac{s_c-S_{cr}}{1-S_{cr}}\right)^{n_{rc}}\label{eq:kr}
+\end{align}
+$S_{cr}$ は液体CO$_2$の残留飽和率で，$s_c\le S_{cr}$ では $k_{rc}=0$ とする．$n_{rw},\ n_{rc}$ は材料定数である．
+
+\subsubsection{浸透率と間隙の形の関係}
+浸透率 $K$ が間隙の形とどう関係するかを調べるため，間隙を半径 $a$ の平行な円管の束とみなす（仮定A10，図\ref{fig:tube}）．流れの方向を $x$，単位体積あたりの駆動力を $G=-d(p+\rho gz)/dx$ とする．
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,every node/.style={font=\small},line width=.6pt]
+\fill[black!6] (0,-1.1) rectangle (8,1.1); \fill[black!16] (0,-.6) rectangle (8,.6);
+\draw (0,1.1)--(8,1.1) (0,-1.1)--(8,-1.1); \draw[dashed] (-.4,0)--(8.4,0);
+\draw[domain=-1.1:1.1,samples=40,variable=\y] plot ({4.6+2*(1-(\y/1.1)^2)},\y); \draw (4.6,-1.1)--(4.6,1.1);
+\foreach \y in {-.9,-.6,-.3,0,.3,.6,.9}{\draw[->,line width=.4pt] (4.6,\y)--({4.6+2*(1-(\y/1.1)^2)},\y);}
+\node at (7.2,.3) {$v(y)$};
+\draw[->,line width=1pt] (-1.4,0)--(-.05,0) node[midway,above]{$G$};
+\draw[->] (3.4,.6)--(2,.6) node[midway,above=-1pt]{$\tau$}; \draw[->] (3.4,-.6)--(2,-.6);
+\draw[<->] (1,0)--(1,.6) node[midway,right]{$y$}; \draw[<->] (8.7,0)--(8.7,1.1) node[midway,right]{$a$};
+\end{tikzpicture}
+\caption{円管の中の流れと力のつり合い}\label{fig:tube}
+\end{figure}
+
+管の中の半径 $y$，長さ $dx$ の円柱について，駆動力と，側面に働くせん断応力 $\tau=-\mu\,dv/dy$ がつり合うので
+\begin{align}
+ \pi y^2G\,dx=2\pi y\,dx\,\tau\quad\Longrightarrow\quad\frac{dv}{dy}=-\frac{G}{2\mu}y
+\end{align}
+となる．管壁で流速が0（$v(a)=0$）として積分し，断面で平均すると
+\begin{align}
+ v(y)=\frac{G}{4\mu}(a^2-y^2),\qquad
+ \bar v=\frac{1}{\pi a^2}\int_0^av(y)\,2\pi y\,dy=\frac{a^2}{8\mu}G\label{eq:hp}
+\end{align}
+を得る（ハーゲン--ポアズイユ流れ）．流体の体積を濡れ面積で割った動水半径 $R_h$ は，円管では $R_h=\pi a^2/(2\pi a)=a/2$ であるから，$\bar v=R_h^2G/(2\mu)$ と書ける．一方，多孔質媒体では，単位体積あたりの流体の体積が $\phi$，濡れ面積が比表面積 $A_s$ なので $R_h=\phi/A_s$ である．ダルシー流束は $u=\phi\bar v$ であるから
+\begin{align}
+ u=\phi\bar v=\frac{\phi^3}{2A_s^2}\cdot\frac{G}{\mu}\quad\Longrightarrow\quad K=\frac{\phi^3}{2A_s^2}\label{eq:kozeny}
+\end{align}
+となる（Kozeny式\cite{kozeny1927}）．まっすぐな円管では係数が2であるが，流路の曲がりなどを考慮したKozeny--Carman式では5とすることが多い\cite{yu2016}．
+
+\subsubsection{ハイドレートによる浸透率の低下}
+ハイドレートが間隙を埋めると，流体の間隙率は $\phi_0$ から $\phi_0(1-S_h)$ に減る．濡れ面積が変わらないとすると，式(\ref{eq:kozeny})から
+\begin{align}
+ \frac{K}{K_0}=\frac{\{\phi_0(1-S_h)\}^3/(2A_s^2)}{\phi_0^3/(2A_s^2)}=(1-S_h)^3
+\end{align}
+となる．実際には，ハイドレートが土粒子の表面につくか，間隙の中央にできるかによって濡れ面積の変わり方が異なるため，指数を $N_K$ として一般化した次の式を用いる\cite{kimoto2010}\cite{xia2024}．
+\begin{align}
+ K=K_0(1-S_h)^{N_K}\label{eq:kred}
+\end{align}
+$N_K$ の値は文献によって異なり，$N_K$ が大きいほど，ハイドレートの生成による浸透率の低下が急になる．
+
+\begin{srcbox}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}p{72mm}@{}}
+内容（式）&仮定&参考文献\\\midrule
+運動量保存則 (\ref{eq:mom00})，(\ref{eq:mom})&A8&Kimoto et al.\cite{kimoto2010} 式(29)\\
+流体の分応力 (\ref{eq:ps})&A7&Kimoto et al.\cite{kimoto2010} 式(22)(23)\\
+相互作用力 (\ref{eq:P})&A9&抵抗力：Kimoto et al.\cite{kimoto2010} 式(30)(31)．第1項は本研究で追加\\
+ダルシー則 (\ref{eq:darcy})&A7--A9&Kimoto et al.\cite{kimoto2010} 式(40)(41)，Xia et al.\cite{xia2024} 式(4)，Bear\cite{bear1972}$^\dagger$\\
+毛管圧 (\ref{eq:vg})，(\ref{eq:pc})&--&van Genuchten\cite{vangenuchten1980} 式(2)(3)，Gu et al.\cite{gu2026} 付録の表S3，Xia et al.\cite{xia2024} 表1\\
+相対浸透率 (\ref{eq:kr})&--&Gu et al.\cite{gu2026} 付録の表S3，Xia et al.\cite{xia2024} 表1\\
+Kozeny式 (\ref{eq:kozeny})&A10&Kozeny\cite{kozeny1927}$^\dagger$，Yu et al.\cite{yu2016} 式(16)（係数5の形）\\
+浸透率の低下 (\ref{eq:kred})&--&Kimoto et al.\cite{kimoto2010} 式(59)，Xia et al.\cite{xia2024} 表1
+\end{tabular}
+\end{srcbox}
+
+
+\section{ハイドレートの生成・分解と相平衡（C） 文章×，図×}\label{sec:hyd}
+式(\ref{eq:Q})の $\dot m_c$ を与える方法には，平衡モデルと速度論モデルがある．平衡モデルは，反応が瞬時に進み，つねに相平衡が成り立つとして $S_h$ を求める．速度論モデルは，相平衡からのずれに比例した速さで反応が進むとする．Gu et al.\cite{gu2026}は，長期・実規模の解析では平衡モデル，短期・室内規模の解析では速度論モデルが通常用いられるとして，平衡モデルを採用している．
+
+本研究では，Xia et al.\cite{xia2024}と同様に速度論モデルを用いる．反応速度を湧き出し項として保存則に直接加えられ，生成と分解を同じ式で扱えるためである．この点はGu et al.との最も大きな違いであり，比較の際に考慮する．
+
+\subsection{反応速度式 文章×，図×}
+Kim et al.\cite{kim1987}は，メタンハイドレートの分解実験をもとに，分解速度が粒子の表面積 $A_p$ と，相平衡でのフガシティー $f_e$ と実際のフガシティー $f$ の差に比例するとして，次の式を示した．
+\begin{align}
+ -\frac{dN_h}{dt}=k_d\,A_p\,(f_e-f),\qquad k_d=k_0\exp\left(-\frac{E_a}{\mathcal RT}\right)\label{eq:kim}
+\end{align}
+$N_h$ はハイドレートの物質量，$k_0$ は固有速度定数，$E_a$ は活性化エネルギー，$\mathcal R$ は気体定数である．この式を，次の手順で本研究の形に直す．
+
+第一に，生成にも用いるため符号を逆にする\cite{yu2016}\cite{xia2024}．第二に，単位体積あたりの反応速度 $\dot N$ とするため，$A_p$ を媒体の単位体積あたりの反応面積 $A_s$ に置き換える．
+\begin{align}
+ \dot N=k_f\,A_s\,(f-f_e)
+\end{align}
+第三に，Yousif et al.\cite{yousif1991}とZhang et al.\cite{zhang2024}と同様に，フガシティーの差を圧力の差で置き換える（仮定A11）．
+\begin{align}
+ \dot N=k_f\,A_s\,(p_c-p_e)\label{eq:Ndot}
+\end{align}
+$p_e$ は相平衡圧である．最後に，CO$_2$のモル質量を掛けて質量の速度とし，反応の有無を表す関数 $f_{\mathrm{on}}$（\ref{sec:fon}項）を掛ける．
+\begin{align}
+ \dot m_c=M_c\,k_f\,A_s\,(p_c-p_e)\,f_{\mathrm{on}},\qquad k_f=k_{\mathrm{fac}}\,k_0\exp\left(-\frac{E_a}{\mathcal RT}\right)\label{eq:rate}
+\end{align}
+$p_c>p_e$ なら $\dot m_c>0$ で生成，$p_c<p_e$ なら $\dot m_c<0$ で分解となる．$k_{\mathrm{fac}}$ は，既往の解析結果に合わせるための校正係数である．
+
+仮定A11の影響は，次のように見積もられる．フガシティーと圧力の関係 $(\partial\ln f/\partial p)_T=V_m/(\mathcal RT)$（$V_m$：モル体積）から，圧力の変化 $\Delta p$ に対するフガシティーの変化は
+\begin{align}
+ \Delta f\simeq\left(\frac{\partial f}{\partial p}\right)_T\Delta p=\frac{fV_m}{\mathcal RT}\Delta p\label{eq:fug}
+\end{align}
+となる．理想気体では $f=p$，$V_m=\mathcal RT/p$ なので $\Delta f=\Delta p$ となるが，液体CO$_2$では $fV_m/(\mathcal RT)$ が1より小さく，圧力の差はフガシティーの差より大きい．$k_0$ をフガシティーの差に対して求められた文献値\cite{yu2016}とする場合，この違いは $k_{\mathrm{fac}}$ に含まれる．
+
+\begin{memo}
+第4章には，$k_{\mathrm{fac}}$ を何の結果に合わせて決めたかと，値を変えたときの感度を示す必要がある．式(\ref{eq:fug})の係数だけでは，現在の $k_{\mathrm{fac}}$ の小ささを説明できない．
+\end{memo}
+
+\subsection{比表面積 文章×，図×}\label{sec:as}
+Kozeny式(\ref{eq:kozeny})を $A_s$ について解き，$\phi$ を流体の間隙率とすると
+\begin{align}
+ A_s=\sqrt{\frac{\{\phi_0(1-S_h)\}^3}{2K}}\label{eq:as0}
+\end{align}
+となる．これはYousif et al.\cite{yousif1991}が，ハイドレートが固体の表面を膜状に覆うと仮定して用いた式である．$K$ に現在の値（式(\ref{eq:kred})）を代入すると
+\begin{align}
+ A_s=\sqrt{\frac{\phi_0^3(1-S_h)^3}{2K_0(1-S_h)^{N_K}}}=A_{s0}(1-S_h)^{(3-N_K)/2},\qquad A_{s0}=\sqrt{\frac{\phi_0^3}{2K_0}}
+\end{align}
+となる．$N_K=3$ では $A_s$ は $S_h$ によらず一定となり，$N_K>3$ では，間隙が埋まるほど反応面積が増えるという結果になる．本研究では，$K_0$ を元の土粒子の細かさを表す指標とみなし，間隙が埋まるにつれて水と液体CO$_2$が接する面が減ると考えて，$K$ に初期値 $K_0$ を用いる（仮定A12）．
+\begin{align}
+ A_s=\sqrt{\frac{\{\phi_0(1-S_h)\}^3}{2K_0}}=A_{s0}(1-S_h)^{3/2}\label{eq:as}
+\end{align}
+
+\subsection{生成・分解の切り替え 文章×，図×}\label{sec:fon}
+生成には液体CO$_2$と水の両方が，分解にはハイドレートが必要である．この条件を，なめらかに変化する関数で表す．
+\begin{align}
+ f_{\mathrm{on}}=\begin{cases}
+ \dfrac{s_c}{s_c+\varepsilon_{\mathrm{lim}}}\left(1-e^{-s_c/s_{\mathrm{lim}}}\right)\left(1-e^{-s_w/s_{\mathrm{lim}}}\right)H(S_{h,\mathrm{lim}}-S_h)&(p_c>p_e)\\[3mm]
+ H(S_h-2\varepsilon_s)&(p_c\le p_e)
+ \end{cases}\label{eq:fon}
+\end{align}
+$H$ はなめらかなステップ関数，$s_{\mathrm{lim}},\ \varepsilon_{\mathrm{lim}},\ \varepsilon_s$ は切り替わりの幅を決める小さな値である．この関数は物理法則ではなく，本研究で数値計算のために加えたものである．$s_c$ と $s_w$ が十分に大きいとき $f_{\mathrm{on}}\simeq1$ となる．$S_{h,\mathrm{lim}}$ は，間隙が完全に閉塞して計算が続けられなくなることを防ぐための上限である．
 
 \subsection{相平衡曲線 文章×，図×}
+ハイドレート，液体CO$_2$，水が平衡にあるとき，式(\ref{eq:reac})の両辺で化学ポテンシャル $\mu$ が等しい\cite{sloan2007}．
+\begin{align}
+ \mu_h(T,p)=\mu_c(T,p)+n_{\mathrm{hy}}\,\mu_w(T,p,a_w)\label{eq:chem}
+\end{align}
+$a_w$ は水の活量で，純水では1である．$a_w$ を決めると，$T$ と $p$ の関係が1本に定まる．これが相平衡曲線 $p_e(T)$ である．曲線に沿って $dT,\ dp$ だけ変化しても平衡が保たれるので，$d\mu=-S_m\,dT+V_m\,dp$（$S_m$：モルエントロピー）を式(\ref{eq:chem})に用い，分解に伴うエントロピーと体積の変化を $\Delta S,\ \Delta V_{\mathrm{dec}}$ とすると
+\begin{align}
+ -\Delta S\,dT+\Delta V_{\mathrm{dec}}\,dp=0\quad\Longrightarrow\quad\frac{dp_e}{dT}=\frac{\Delta S}{\Delta V_{\mathrm{dec}}}=\frac{\Delta H_h}{T\,\Delta V_{\mathrm{dec}}}\label{eq:clap}
+\end{align}
+となる（クラペイロンの式）．平衡では $\Delta S=\Delta H_h/T$ であることを用いた．$\Delta H_h$ は1\,mol あたりの分解熱（生成熱と大きさが等しい）であり，$\Delta V_{\mathrm{dec}}$ は式(\ref{eq:dV})の $-\Delta V$ に等しい．CO$_2$が液体の場合は体積変化が小さいので，曲線の傾きは急になる．その結果，CO$_2$ハイドレート安定領域（CHSZ）の基底の深さは，主に温度によって決まる．
+
+本研究では，Gu et al.\cite{gu2026}がCSMGem\cite{sloan2007}で計算した相平衡曲線を用いる．同論文の図から読み取った値を補間し，関数 $p_{e,\mathrm{Gu}}(T)$ とした．
 
 \subsection{塩分による平衡温度の低下 文章×，図×}
+塩が溶けると水の活量が下がり，ハイドレートは生成しにくくなる．圧力を一定とし，純水での平衡温度を $T_0$，塩水での平衡温度を $T_1$ とする．$\Delta H_h$ が温度によらない（仮定A13）とすると，温度 $T_1$ での分解のギブズエネルギー変化は
+\begin{align}
+ \Delta G(T_1)=\Delta H_h\left(1-\frac{T_1}{T_0}\right)+n_{\mathrm{hy}}\mathcal RT_1\ln a_w
+\end{align}
+である．平衡では $\Delta G=0$ なので，$\Delta T_s=T_0-T_1$ について解くと
+\begin{align}
+ \Delta H_h\frac{\Delta T_s}{T_0}=-n_{\mathrm{hy}}\mathcal RT_1\ln a_w\quad\Longrightarrow\quad\Delta T_s=\frac{n_{\mathrm{hy}}\mathcal RT_0T_1}{\Delta H_h}(-\ln a_w)\label{eq:dts0}
+\end{align}
+となる．凝固点降下と同じ形である．係数 $n_{\mathrm{hy}}\mathcal RT_0T_1/\Delta H_h$ はほぼ一定なので，$-\ln a_w$ が塩のモル分率 $Y$ を用いた $-\ln(1-Y)$ に比例するとみなし（仮定A13），基準の濃度 $Y_r$ での低下量 $\Delta T_r$ との比をとると，係数が消えて
+\begin{align}
+ \Delta T_s=\Delta T_r\frac{\ln(1-Y_s)}{\ln(1-Y_r)},\qquad Y_s=\frac{X_s/M_s}{X_s/M_s+(1-X_s)/M_w}\label{eq:dts}
+\end{align}
+となる．これはGu et al.\cite{gu2026}が用いている式である．$X_s$ は塩分（質量分率），$M_s$ はNaClのモル質量である．
 
-\section{エネルギー保存（T）}\label{sec:energy}
+塩水での平衡圧は，純水の曲線を $\Delta T_s$ だけ高い温度で読んだ値になる．さらに，曲線の読み取り誤差などを補正する校正量 $\Delta T_{\mathrm{cal}}$ を加えて
+\begin{align}
+ p_e=p_{e,\mathrm{Gu}}(T+\Delta T_s+\Delta T_{\mathrm{cal}})\label{eq:pe}
+\end{align}
+とする．$\Delta T_{\mathrm{cal}}$ は，初期状態のCHSZ基底の深さが既往の解析と一致するように決める．
+
+\begin{srcbox}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}p{72mm}@{}}
+内容（式）&仮定&参考文献\\\midrule
+反応速度式 (\ref{eq:kim})&--&Kim et al.\cite{kim1987} 式(6)(22)\\
+圧力差による表示 (\ref{eq:Ndot})&A11&Yousif et al.\cite{yousif1991} 式(6)，Zhang et al.\cite{zhang2024} 式(18)\\
+質量で表した速度式 (\ref{eq:rate})&A6，A11&Xia et al.\cite{xia2024} 式(5)（フガシティー差の形）．$k_0,\ E_a$ はYu et al.\cite{yu2016}（式(22)）\\
+比表面積 (\ref{eq:as0})&A10&Yousif et al.\cite{yousif1991} 式(7)，Zhang et al.\cite{zhang2024} 式(19)，Xia et al.\cite{xia2024} 表1\\
+比表面積 (\ref{eq:as})&A12&本研究（文献は $K$ の現在値を用いる）\\
+切り替え関数 (\ref{eq:fon})&--&本研究（数値上の処理）\\
+平衡条件，クラペイロンの式 (\ref{eq:chem})，(\ref{eq:clap})&--&Sloan and Koh\cite{sloan2007}$^\dagger$\\
+平衡温度の低下 (\ref{eq:dts})&A13&Gu et al.\cite{gu2026} 式(3)．導出は本研究で整理\\
+相平衡圧 (\ref{eq:pe})&--&曲線：Gu et al.\cite{gu2026} 付録の図S3．$\Delta T_{\mathrm{cal}}$ は本研究
+\end{tabular}
+\end{srcbox}
+
+\section{エネルギー保存（T） 文章×，図×}\label{sec:energy}
 \subsection{エンタルピーの収支と温度の式 文章×，図×}
+多孔質媒体のエネルギー保存則の一般形は，相 $\alpha$ の比内部エネルギーを $U_\alpha$，比エンタルピーを $h_\alpha$ [J/kg]，熱伝導による熱流束を $\bm q$，外部からの熱の供給を $Q_E$ として，次の式で表される\cite{gu2026}．
+\begin{align}
+ \frac{\partial}{\partial t}\Bigl(\sum_\alpha n_\alpha\rho_\alpha U_\alpha\Bigr)+\nabla\cdot\Bigl(\sum_\beta\rho_\beta\bm u_\beta h_\beta+\bm q\Bigr)=Q_E\label{eq:en00}
+\end{align}
+左辺第1項は蓄えられるエネルギーの時間変化，第2項は流体の移動（移流）と熱伝導によって出ていくエネルギーである．各相の温度は等しい（仮定A14）ので，式は媒体全体で1本となる．
+
+比内部エネルギーと比エンタルピーの関係 $U_\alpha=h_\alpha-p_\alpha/\rho_\alpha$ を代入すると，蓄積項は
+\begin{align}
+ \frac{\partial}{\partial t}\Bigl(\sum_\alpha n_\alpha\rho_\alpha U_\alpha\Bigr)=\frac{\partial}{\partial t}\Bigl(\sum_\alpha n_\alpha\rho_\alpha h_\alpha\Bigr)-\frac{\partial}{\partial t}\Bigl(\sum_\alpha n_\alpha p_\alpha\Bigr)
+\end{align}
+となる．右辺第2項は圧力による仕事に当たり，無視する（仮定A15）．熱流束には，有効熱伝導率を $\lambda_{\mathrm{eff}}$ としてフーリエの法則
+\begin{align}
+ \bm q=-\lambda_{\mathrm{eff}}\nabla T
+\end{align}
+を用いる．外部からの熱の供給は，温度 $T_{\mathrm{inj}}$ で圧入されるCO$_2$がもち込むエンタルピー $Q_E=Q_{\mathrm{inj}}h_c(T_{\mathrm{inj}})$ だけとする．以上を式(\ref{eq:en00})に代入すると
+\begin{align}
+ \frac{\partial}{\partial t}\Bigl(\sum_\alpha n_\alpha\rho_\alpha h_\alpha\Bigr)+\nabla\cdot\Bigl(\sum_\beta\rho_\beta\bm u_\beta h_\beta\Bigr)-\nabla\cdot(\lambda_{\mathrm{eff}}\nabla T)=Q_{\mathrm{inj}}h_c(T_{\mathrm{inj}})\label{eq:en1}
+\end{align}
+となる．
+
+式(\ref{eq:en1})を温度の式に変形する．流体相 $\beta$ について，蓄積項と移流項を積の微分で展開すると
+\begin{align}
+ &\frac{\partial(n_\beta\rho_\beta h_\beta)}{\partial t}+\nabla\cdot(\rho_\beta\bm u_\beta h_\beta)\nonumber\\
+ &\quad=n_\beta\rho_\beta\frac{\partial h_\beta}{\partial t}+\rho_\beta\bm u_\beta\cdot\nabla h_\beta+h_\beta\left\{\frac{\partial(n_\beta\rho_\beta)}{\partial t}+\nabla\cdot(\rho_\beta\bm u_\beta)\right\}\nonumber\\
+ &\quad=n_\beta\rho_\beta\frac{\partial h_\beta}{\partial t}+\rho_\beta\bm u_\beta\cdot\nabla h_\beta+h_\beta Q_\beta\label{eq:en2}
+\end{align}
+となる．最後の変形に，質量保存則(\ref{eq:mass})を用いた．同様に，ハイドレートでは式(\ref{eq:mass_hydrate})から，土粒子では質量が変わらないことから
+\begin{align}
+ \frac{\partial(n_h\rho_hh_h)}{\partial t}=n_h\rho_h\frac{\partial h_h}{\partial t}+h_h\dot m_h,\qquad
+ \frac{\partial(n_s\rho_sh_s)}{\partial t}=n_s\rho_s\frac{\partial h_s}{\partial t}\label{eq:en3}
+\end{align}
+となる．エンタルピーは温度だけの関数とし（仮定A15），$dh_\alpha=C_\alpha\,dT$（$C_\alpha$：比熱）とする．式(\ref{eq:en2})と式(\ref{eq:en3})を足して式(\ref{eq:en1})に代入すると
+\begin{align}
+ (\rho C)_{\mathrm{eff}}\frac{\partial T}{\partial t}+\sum_\beta\rho_\beta C_\beta\bm u_\beta\cdot\nabla T-\nabla\cdot(\lambda_{\mathrm{eff}}\nabla T)
+ =-\bigl(h_wQ_w+h_cQ_c+h_h\dot m_h\bigr)+Q_{\mathrm{inj}}h_c(T_{\mathrm{inj}})\label{eq:en4}
+\end{align}
+を得る．$(\rho C)_{\mathrm{eff}}$ は有効体積熱容量で，次の式で表される．
+\begin{align}
+ (\rho C)_{\mathrm{eff}}=\sum_\alpha n_\alpha\rho_\alpha C_\alpha=(1-\phi_0)\rho_sC_s+\phi_f(s_w\rho_wC_w+s_c\rho_cC_c)+\phi_0S_h\rho_hC_h\label{eq:rhoc}
+\end{align}
 
 \subsection{生成熱 文章×，図×}
+式(\ref{eq:en4})の右辺に，式(\ref{eq:Q})を代入して整理する．
+\begin{align}
+ &-\bigl(h_wQ_w+h_cQ_c+h_h\dot m_h\bigr)+Q_{\mathrm{inj}}h_c(T_{\mathrm{inj}})\nonumber\\
+ &\quad=(h_w\dot m_w+h_c\dot m_c-h_h\dot m_h)+M_cR_{\mathrm{dis}}(h_c-h_w)+Q_{\mathrm{inj}}\{h_c(T_{\mathrm{inj}})-h_c(T)\}\label{eq:en5}
+\end{align}
+右辺第1項は，式(\ref{eq:ratio})を用いて反応の物質量 $\dot m_c/M_c$ でまとめると
+\begin{align}
+ h_w\dot m_w+h_c\dot m_c-h_h\dot m_h=\frac{\dot m_c}{M_c}\underbrace{\left(n_{\mathrm{hy}}M_wh_w+M_ch_c-M_hh_h\right)}_{=\ \Delta H_h}\label{eq:dH}
+\end{align}
+となる．括弧の中は，反応前（水とCO$_2$）と反応後（ハイドレート）のエンタルピーの差，すなわち1\,mol あたりの生成熱 $\Delta H_h$ である．このように，生成熱は外部から加える熱ではなく，エネルギー保存則の中から現れる．式(\ref{eq:en5})の右辺第2項はCO$_2$の溶解に伴う熱で，無視する（仮定A15）．第3項は $h_c(T_{\mathrm{inj}})-h_c(T)=C_c(T_{\mathrm{inj}}-T)$ となる．
+
+以上から，温度の支配方程式は次のようになる．
+\begin{align}
+ \begin{aligned}
+ (\rho C)_{\mathrm{eff}}\frac{\partial T}{\partial t}&+(\rho_wC_w\bm u_w+\rho_cC_c\bm u_c)\cdot\nabla T-\nabla\cdot(\lambda_{\mathrm{eff}}\nabla T)\\
+ &=\frac{\dot m_c}{M_c}\Delta H_h+Q_{\mathrm{inj}}C_c(T_{\mathrm{inj}}-T)
+ \end{aligned}\label{eq:energy}
+\end{align}
+生成が進むと温度が上がり，式(\ref{eq:pe})の $p_e$ が大きくなるため，生成は自ら抑えられる．
 
 \subsection{有効熱伝導率 文章×，図×}
+有効熱伝導率は，乾燥状態の値 $\lambda_{\mathrm{dry}}$ と湿潤状態の値 $\lambda_{\mathrm{wet}}$ を，間隙全体に対する水とハイドレートの飽和率で補間する\cite{gu2026}．
+\begin{align}
+ \lambda_{\mathrm{eff}}=\lambda_{\mathrm{dry}}+\left(\sqrt{S_w}+\sqrt{S_h}\right)(\lambda_{\mathrm{wet}}-\lambda_{\mathrm{dry}})\label{eq:lam}
+\end{align}
+$S_w=s_w(1-S_h)$ である．平方根は，少量の水やハイドレートでも熱が伝わりやすくなることを表す経験的な形である．
 
-\section{溶質の質量保存（C）}\label{sec:solute}
+\begin{srcbox}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}p{72mm}@{}}
+内容（式）&仮定&参考文献\\\midrule
+エネルギー保存則の一般形 (\ref{eq:en00})&A14&Gu et al.\cite{gu2026} 式(2)\\
+エンタルピーの式 (\ref{eq:en1})&A14，A15&式(\ref{eq:en00})を変形（本研究で整理）\\
+温度の式 (\ref{eq:energy})&A3，A14，A15&Xia et al.\cite{xia2024} 式(9)（同じ構成．時間微分の書き方が異なる），Zhang et al.\cite{zhang2024} 式(7)\\
+生成熱 (\ref{eq:dH})&A15&導出は本研究で整理．値はGu et al.\cite{gu2026} 付録の表S2\\
+有効熱伝導率 (\ref{eq:lam})&--&Gu et al.\cite{gu2026} 付録の表S3
+\end{tabular}
+\end{srcbox}
+
+\section{溶質の質量保存（C） 文章×，図×}\label{sec:solute}
 \subsection{移流拡散方程式 文章×，図×}
+溶解CO$_2$と塩（NaCl）は，水だけに溶けた溶質として扱う（仮定A16）．溶質 $i$ の水中の濃度を $c_i$ [mol/m$^3$]，平均速度を $\bm v_i$ とする．媒体の単位体積に含まれる溶質の量は，体積含水率 $\theta=n_w=\phi_fs_w$ を用いて $\theta c_i$ である．単位体積・単位時間あたりの湧き出しを $R_i$ とすると，溶質の質量（物質量）保存則の一般形は
+\begin{align}
+ \frac{\partial(\theta c_i)}{\partial t}+\nabla\cdot(\theta c_i\bm v_i)=R_i\label{eq:sol00}
+\end{align}
+となる\cite{bear1972}．溶質の速度を，水の速度 $\bm v_w$ と，水に対する相対速度に分けると，流束は
+\begin{align}
+ \theta c_i\bm v_i=\theta c_i\bm v_w+\theta c_i(\bm v_i-\bm v_w)=\bm u_wc_i+\bm j_i\label{eq:solflux}
+\end{align}
+と書ける．右辺第1項は水の流れに乗る移流で，$\bm v_s=\bm 0$（仮定A3）のとき $\theta\bm v_w=\bm u_w$ であることを用いた．第2項 $\bm j_i$ は拡散による流束である．拡散はフィックの法則に従うとし，溶質が通れるのは水の部分だけであることと，その経路が曲がっていることを考えて
+\begin{align}
+ \bm j_i=-\theta D_{e,i}\nabla c_i,\qquad D_{e,i}=\frac{D_i}{\tau},\qquad \tau=\phi_f^2\,\theta^{-7/3}\label{eq:mq}
+\end{align}
+とする．$D_i$ は水中の分子拡散係数，$\tau$ は屈曲度で，MillingtonとQuirkの式\cite{millington1961}を用いる．流速の不均一による機械的分散は無視する（仮定A16）．式(\ref{eq:solflux})と式(\ref{eq:mq})を式(\ref{eq:sol00})に代入すると，溶質の移流拡散方程式が得られる．
+\begin{align}
+ \frac{\partial(\theta c_i)}{\partial t}+\nabla\cdot(\bm u_wc_i-\theta D_{e,i}\nabla c_i)=R_i\label{eq:ade}
+\end{align}
 
-\subsection{溶解\texorpdfstring{CO$_2$}{CO2} 文章×，図×}
+\subsection{溶解CO$_2$ 文章×，図×}
+溶解CO$_2$の濃度を $c$ とする．湧き出しは液体CO$_2$の溶解速度 $R_{\mathrm{dis}}$ であり，飽和濃度 $c_{\mathrm{eq}}$ との差に比例するとする．
+\begin{align}
+ \frac{\partial(\theta c)}{\partial t}+\nabla\cdot(\bm u_wc-\theta D_e\nabla c)=R_{\mathrm{dis}},\qquad R_{\mathrm{dis}}=k_{\mathrm{dis}}\,\theta\,(c_{\mathrm{eq}}-c)\,a_{\mathrm{dis}}\label{eq:co2}
+\end{align}
+$k_{\mathrm{dis}}$ は溶解の速さを表す定数，$a_{\mathrm{dis}}$ は液体CO$_2$のない所で溶解が起きないようにする関数で，溶解時（$c<c_{\mathrm{eq}}$）は $1-e^{-s_c/s_{\mathrm{lim}}}$，析出時は1とする．流れと拡散がなく，$\theta$ と $c_{\mathrm{eq}}$ が一定で $a_{\mathrm{dis}}=1$ のとき，式(\ref{eq:co2})は
+\begin{align}
+ \frac{dc}{dt}=k_{\mathrm{dis}}(c_{\mathrm{eq}}-c)\quad\Longrightarrow\quad c_{\mathrm{eq}}-c=(c_{\mathrm{eq}}-c_{\mathrm{init}})\,e^{-k_{\mathrm{dis}}t}
+\end{align}
+となる．したがって，時定数 $1/k_{\mathrm{dis}}$ を解析期間より十分に短くとれば，溶解は実質的に瞬時に平衡に達し，溶解度に基づく平衡溶解\cite{gu2026}とみなせる．
+
+飽和濃度は，CO$_2$の溶解度（質量分率）$X_{\mathrm{eq}}$ から求める．
+\begin{align}
+ c_{\mathrm{eq}}=\frac{X_{\mathrm{eq}}\rho_w}{M_c},\qquad X_{\mathrm{eq}}=a_0-a_1X_s-a_2(T-T_{\mathrm{ref}})\label{eq:ceq}
+\end{align}
+$X_{\mathrm{eq}}$ は，SpycherとPruess\cite{spycher2005}の方法で計算した溶解度を，対象とする温度・圧力・塩分の範囲で，温度と塩分の1次式で近似したものである．$a_0,\ a_1,\ a_2$ は近似の係数，$T_{\mathrm{ref}}$ は基準温度である．塩分が高いほど，また温度が高いほど溶解度は小さくなる．
+
+\begin{memo}
+第4章で，近似の範囲と誤差を示す．坑井近傍では塩分が近似の範囲を超えることがあるので，最終の計算結果で確認する．
+\end{memo}
 
 \subsection{塩と，生成による濃縮 文章×，図×}
+塩の濃度を $c_s$ とする．塩はハイドレートに取り込まれず，沈殿もしない（仮定A17）ので，湧き出しは0である．
+\begin{align}
+ \frac{\partial(\theta c_s)}{\partial t}+\nabla\cdot(\bm u_wc_s-\theta D_{e,s}\nabla c_s)=0\label{eq:salt}
+\end{align}
+塩分は $X_s=c_sM_s/\rho_w$ で求める．
 
-\section{固体の運動量保存と構成則（M）}\label{sec:mech}
+湧き出しが0であっても，ハイドレートが生成すると塩分は高くなる．このことを式で確かめる．式(\ref{eq:salt})の蓄積項と移流項を展開すると
+\begin{align}
+ \theta\frac{\partial c_s}{\partial t}+\bm u_w\cdot\nabla c_s+c_s\left(\frac{\partial\theta}{\partial t}+\nabla\cdot\bm u_w\right)-\nabla\cdot(\theta D_{e,s}\nabla c_s)=0
+\end{align}
+となる．一方，水の質量保存則（式(\ref{eq:mass})の $\beta=w$）を一定の $\rho_w$（仮定A4）で割り，式(\ref{eq:Q})を用いると
+\begin{align}
+ \frac{\partial\theta}{\partial t}+\nabla\cdot\bm u_w=\frac{-\dot m_w+M_cR_{\mathrm{dis}}}{\rho_w}
+\end{align}
+である．これを上の式の括弧に代入すると
+\begin{align}
+ \theta\frac{\partial c_s}{\partial t}+\bm u_w\cdot\nabla c_s-\nabla\cdot(\theta D_{e,s}\nabla c_s)=\frac{\dot m_w}{\rho_w}c_s-\frac{M_cR_{\mathrm{dis}}}{\rho_w}c_s\label{eq:conc}
+\end{align}
+を得る．右辺第1項は，水がハイドレートとして消費されることによる塩の濃縮，第2項は，CO$_2$の溶解で水相が増えることによる希釈を表す．塩分が高くなると，式(\ref{eq:dts})の $\Delta T_s$ が大きくなり，生成は抑えられる．式(\ref{eq:salt})を保存形のまま解けば，この効果は自動的に含まれる．
+
+水と塩の出入りがない場合を考えると，濃縮の大きさは簡単に求められる．初めに水で満たされた間隙では，$\theta c_s$ が一定に保たれる．$S_h$ のハイドレートができるときに消費される水の体積は
+\begin{align}
+ \theta_0-\theta=\frac{\phi_0\rho_hS_h}{\rho_w}\cdot\frac{n_{\mathrm{hy}}M_w}{M_h}=\omega\,\phi_0S_h,\qquad\omega=\frac{\rho_hn_{\mathrm{hy}}M_w}{\rho_wM_h}
+\end{align}
+である．$\theta_0=\phi_0$ であるから
+\begin{align}
+ \frac{c_s}{c_{s0}}=\frac{\theta_0}{\theta}=\frac{1}{1-\omega S_h}\label{eq:concr}
+\end{align}
+となり，塩の濃度は $S_h$ とともに増える．
+
+\begin{srcbox}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}p{72mm}@{}}
+内容（式）&仮定&参考文献\\\midrule
+溶質の保存則の一般形 (\ref{eq:sol00})&A16&Bear\cite{bear1972}$^\dagger$．Gu et al.\cite{gu2026} 式(1)の水相に含まれる成分に当たる\\
+移流拡散方程式 (\ref{eq:ade})&A3，A16&Bear\cite{bear1972}$^\dagger$，Gu et al.\cite{gu2026} 式(1)\\
+屈曲度 (\ref{eq:mq})&--&Millington and Quirk\cite{millington1961}$^\dagger$\\
+溶解速度 (\ref{eq:co2})&--&本研究（平衡溶解に近づけるための式）\\
+溶解度 (\ref{eq:ceq})&--&計算方法：Spycher and Pruess\cite{spycher2005}$^\dagger$．1次近似は本研究\\
+塩の式 (\ref{eq:salt})&A3，A16，A17&Gu et al.\cite{gu2026} 式(1)のNaCl成分\\
+濃縮・希釈の式 (\ref{eq:conc})，(\ref{eq:concr})&A4，A17&式(\ref{eq:salt})を変形（本研究で整理）
+\end{tabular}
+\end{srcbox}
+
+\section{固体の運動量保存と構成則（M） 文章×，図×}\label{sec:mech}
 \subsection{全応力のつり合いと有効応力 文章×，図×}
+固体についても，\ref{sec:mom}項と同じ運動量保存則の一般形を出発点とする．土粒子とハイドレートは一体となって動く（仮定A2）ので，これらを合わせて固相と呼び，添え字shで表す．固相の体積分率は $n_{\mathrm{sh}}=n_s+n_h$，単位体積あたりの質量は $n_s\rho_s+n_h\rho_h$ である．固相の分応力を $\bm\sigma_{\mathrm{sh}}$，流体から受ける力を $\bm P_{\mathrm{sh}}$ とすると，式(\ref{eq:mom})と同じ手順により，固相の運動量保存則は
+\begin{align}
+ (n_s\rho_s+n_h\rho_h)\frac{D\bm v_s}{Dt}=\nabla\cdot\bm\sigma_{\mathrm{sh}}+(n_s\rho_s+n_h\rho_h)\bm g+\bm P_{\mathrm{sh}}\label{eq:momsh}
+\end{align}
+となる\cite{kimoto2010}．変形はゆっくり進む（仮定A18）ので加速度を0とすると
+\begin{align}
+ \bm 0=\nabla\cdot\bm\sigma_{\mathrm{sh}}+(n_s\rho_s+n_h\rho_h)\bm g+\bm P_{\mathrm{sh}}
+\end{align}
+となる．流体相についても，慣性を無視する（仮定A8）と，式(\ref{eq:mom})から
+\begin{align}
+ \bm 0=\nabla\cdot\bm\sigma_\beta+n_\beta\rho_\beta\bm g+\bm P_\beta\qquad(\beta=w,c)
+\end{align}
+である．作用・反作用の法則により，相の間に働く力は，固相を含めた全ての相について足すと打ち消し合う．
+\begin{align}
+ \bm P_{\mathrm{sh}}+\bm P_w+\bm P_c=\bm 0
+\end{align}
+したがって，上の3つの式を足し合わせると，媒体全体のつり合い式が得られる．
+\begin{align}
+ \nabla\cdot\bm\sigma+\rho_t\bm g=\bm 0,\qquad \bm\sigma=\bm\sigma_{\mathrm{sh}}+\bm\sigma_w+\bm\sigma_c,\qquad \rho_t=\sum_\alpha n_\alpha\rho_\alpha\label{eq:eq1}
+\end{align}
+$\bm\sigma$ は全応力，$\rho_t$ は媒体全体の密度である．応力は引張を正とする．
+
+固相の分応力は，粒子の接点を通じて伝わる応力と，周囲の流体の圧力の両方を含む．Kimoto et al.\cite{kimoto2010}に従い，流体の平均圧を $\bar p$ として，粒子の接点で伝わる応力 $\bm\sigma'$（骨格応力）を次のように定義する．
+\begin{align}
+ \bar p=s_wp_w+s_cp_c,\qquad \bm\sigma'=\bm\sigma_{\mathrm{sh}}+n_{\mathrm{sh}}\,\bar p\,\bm I\label{eq:skel}
+\end{align}
+流体の分応力の和は，式(\ref{eq:ps})と $n_\beta=\phi_fs_\beta$ から $\bm\sigma_w+\bm\sigma_c=-\phi_f(s_wp_w+s_cp_c)\bm I=-\phi_f\bar p\,\bm I$ である．$n_{\mathrm{sh}}+\phi_f=1$ を用いると，全応力は
+\begin{align}
+ \bm\sigma=\bm\sigma'-n_{\mathrm{sh}}\bar p\,\bm I-\phi_f\bar p\,\bm I=\bm\sigma'-\bar p\,\bm I\label{eq:eff}
+\end{align}
+となる．水だけで満たされた場合は $\bar p=p$ となり，Terzaghiの有効応力の原理\cite{terzaghi1943}に一致する．以下，$\bm\sigma'$ を有効応力と呼ぶ．
+
+$p_c=p+P_c$ を代入すると $\bar p=p+s_cP_c$ となる．本研究の力学計算では，$s_cP_c$ を無視して $\bar p\simeq p$ とする（仮定A19）．
+
+\begin{memo}
+仮定A19をそのまま使うかを決める．無視した $s_cP_c$ の大きさは第4章か考察で示す．力学モデルで $p$ のままにするか，$\bar p$ に変えるかを決める．参考にしたKimoto et al.とZhang et al.は，どちらも平均圧を使っている．$\bar p$ に変えるなら，直前の1文を削除し，以降の $p$ を $\bar p$ に置き換える．
+\end{memo}
+
+式(\ref{eq:eff})を式(\ref{eq:eq1})に代入し，$\bm g=-g\bm e_z$ とすると
+\begin{align}
+ \nabla\cdot\bm\sigma'-\nabla p-\rho_tg\,\bm e_z=\bm 0\label{eq:eq2}
+\end{align}
+となる．圧入前の状態を添え字0で表す．圧入前は，間隙が水で満たされ，水圧は静水圧分布（$\nabla p_{\mathrm{init}}=-\rho_wg\,\bm e_z$）であるから
+\begin{align}
+ \nabla\cdot\bm\sigma'_0=\nabla p_{\mathrm{init}}+\rho_{t0}g\,\bm e_z=(\rho_{t0}-\rho_w)g\,\bm e_z
+\end{align}
+となる．$\rho_{t0}=(1-\phi_0)\rho_s+\phi_0\rho_w$ を代入すると
+\begin{align}
+ \nabla\cdot\bm\sigma'_0=\rho'g\,\bm e_z,\qquad \rho'=\rho_{t0}-\rho_w=(1-\phi_0)(\rho_s-\rho_w)\label{eq:sub}
+\end{align}
+となり，初期の有効応力は水中での単位体積質量 $\rho'$ だけで決まる．水平方向に一様な地盤では，式(\ref{eq:sub})を海底面（$z=0$，$\sigma'_{zz}=0$）から積分し，静止土圧係数を $K_{\mathrm{lat}}$ とすると，初期応力は
+\begin{align}
+ \sigma'_{zz,0}=\rho'gz,\qquad \sigma'_{rr,0}=\sigma'_{\theta\theta,0}=K_{\mathrm{lat}}\,\rho'gz\qquad(z\le0)\label{eq:ini}
+\end{align}
+となる．
+
+式(\ref{eq:eq2})に $\nabla p=\nabla p_{\mathrm{init}}+\nabla(p-p_{\mathrm{init}})$ を代入する．圧入中の密度の変化 $\rho_t-\rho_{t0}$ を無視する（仮定A19）と，$\nabla p_{\mathrm{init}}+\rho_{t0}g\,\bm e_z=\rho'g\,\bm e_z$ であるから，力学の支配方程式は
+\begin{align}
+ \nabla\cdot\bm\sigma'-\nabla(p-p_{\mathrm{init}})-\rho'g\,\bm e_z=\bm 0\label{eq:mech}
+\end{align}
+となる．第2項は浸透力で，過剰な水圧の勾配が骨格を押す力を表す．
+
+軸対称の成分で表すと次のようになる．周方向の応力 $\sigma'_{\theta\theta}$ は，向きが場所によって変わるため，半径方向のつり合いにも現れる．
+\begin{align}
+ &\frac{\partial\sigma'_{rr}}{\partial r}+\frac{\partial\tau_{rz}}{\partial z}+\frac{\sigma'_{rr}-\sigma'_{\theta\theta}}{r}-\frac{\partial(p-p_{\mathrm{init}})}{\partial r}=0\\
+ &\frac{\partial\tau_{rz}}{\partial r}+\frac{\partial\sigma'_{zz}}{\partial z}+\frac{\tau_{rz}}{r}-\frac{\partial(p-p_{\mathrm{init}})}{\partial z}-\rho'g=0
+\end{align}
 
 \subsection{ひずみと弾性 文章×，図×}
+骨格の変位を $\bm w=(w_r,0,w_z)$ とする．微小ひずみは，変位の勾配の対称部分として
+\begin{align}
+ \bm\varepsilon=\frac12\left\{\nabla\bm w+(\nabla\bm w)^{\mathsf T}\right\}
+\end{align}
+で定義され（仮定A18），軸対称では次の4成分をもつ．
+\begin{align}
+ \varepsilon_{rr}=\frac{\partial w_r}{\partial r},\quad\varepsilon_{\theta\theta}=\frac{2\pi(r+w_r)-2\pi r}{2\pi r}=\frac{w_r}{r},\quad\varepsilon_{zz}=\frac{\partial w_z}{\partial z},\quad\varepsilon_{rz}=\frac12\left(\frac{\partial w_r}{\partial z}+\frac{\partial w_z}{\partial r}\right)
+\end{align}
+$\varepsilon_{\theta\theta}$ は，半径 $r$ の円周の伸びを表す．体積ひずみは $\varepsilon_v=\varepsilon_{rr}+\varepsilon_{\theta\theta}+\varepsilon_{zz}$ である．
 
-\subsection{破壊規準とせん断硬化 文章×，図×}
+ひずみは，元に戻る弾性分 $\bm\varepsilon^e$ と，元に戻らない塑性分 $\bm\varepsilon^p$ の和とし，弾性分には等方のフックの法則を用いる（仮定A20）．せん断弾性係数を $G$，ポアソン比を $\nu$ とすると
+\begin{align}
+ \bm\sigma'=\bm\sigma'_0+2G(\bm\varepsilon-\bm\varepsilon^p)+\frac{2G\nu}{1-2\nu}\,\mathrm{tr}(\bm\varepsilon-\bm\varepsilon^p)\,\bm I\label{eq:hooke}
+\end{align}
+となる．
+
+\subsection{破壊規準とせん断硬化 文章×，図×}\label{sec:yield}
+この項と次項では，圧縮を正とし，三軸圧縮状態（$\sigma'_1>\sigma'_2=\sigma'_3$）を考える．平均有効応力 $p'$ と軸差応力 $q$ を
+\begin{align}
+ p'=\frac{\sigma'_1+2\sigma'_3}{3},\qquad q=\sigma'_1-\sigma'_3\quad\Longrightarrow\quad\sigma'_1=p'+\frac23q,\qquad\sigma'_3=p'-\frac13q\label{eq:pq}
+\end{align}
+と定義する．発揮されている摩擦角を $\varphi_m$ とし，粘着力を0とすると，モールの応力円が破壊線に接する条件は
+\begin{align}
+ \sin\varphi_m=\frac{(\sigma'_1-\sigma'_3)/2}{(\sigma'_1+\sigma'_3)/2}\quad\Longrightarrow\quad\frac{\sigma'_1}{\sigma'_3}=\frac{1+\sin\varphi_m}{1-\sin\varphi_m}\label{eq:mc}
+\end{align}
+である\cite{schanz1999}．式(\ref{eq:pq})を左の式に代入すると
+\begin{align}
+ \sin\varphi_m=\frac{q}{2p'+q/3}=\frac{3q}{6p'+q}\quad\Longrightarrow\quad q\,(3-\sin\varphi_m)=6p'\sin\varphi_m
+\end{align}
+となるので，降伏関数 $f$ は
+\begin{align}
+ f=q-\eta_m\,p'=0,\qquad\eta_m=\frac{6\sin\varphi_m}{3-\sin\varphi_m}\label{eq:f}
+\end{align}
+となる．粘着力 $c'$ がある場合は，$f=q-\eta_mp'-6c'\cos\varphi_m/(3-\sin\varphi_m)$ となる．一般の応力状態には，三軸圧縮側で式(\ref{eq:f})に一致するDrucker--Prager型の降伏曲面を用いる（仮定A20）．
+
+摩擦角を一定とするモデルでは，応力が破壊線に達するまで塑性ひずみが生じない．そこで，発揮摩擦角が相当塑性ひずみ $\bar\varepsilon^p$ とともに，初期値 $\varphi_{m0}$ からピーク値 $\varphi_p$ に向かって双曲線状に増えるとする（せん断硬化）．
+\begin{align}
+ \sin\varphi_m=\sin\varphi_{m0}+(\sin\varphi_p-\sin\varphi_{m0})\frac{\bar\varepsilon^p}{a+\bar\varepsilon^p}+h_r\,\bar\varepsilon^p\label{eq:hard}
+\end{align}
+$a$ は硬化の速さを表す定数，$h_r$ は大ひずみでの残留硬化の係数である．せん断硬化を双曲線で表す考え方は，SchanzらのHardening Soilモデル\cite{schanz1999}による．初期応力（式(\ref{eq:ini})）の状態で降伏しないように，$\varphi_{m0}$ は，静止土圧係数に対応する摩擦角よりわずかに大きくとる．
+初期応力の状態では，式(\ref{eq:mc})で $\sigma'_3/\sigma'_1=K_{\mathrm{lat}}$ なので
+\begin{align}
+ \sin\varphi_{m0}>\frac{1-K_{\mathrm{lat}}}{1+K_{\mathrm{lat}}}
+\end{align}
+を満たすように $\varphi_{m0}$ を決める．
 
 \subsection{ダイレイタンシー（Roweの関係） 文章×，図×}
+せん断に伴う砂の体積変化（ダイレイタンシー）を，Rowe\cite{rowe1962}の関係で表す．Roweは，粒子の滑りの力学から，応力比とひずみ増分の比の間に，次の関係が成り立つことを示した．
+\begin{align}
+ \frac{\sigma'_1}{\sigma'_3}=D\,\frac{1+\sin\varphi_{\mathrm{cv}}}{1-\sin\varphi_{\mathrm{cv}}},\qquad D=1-\frac{d\varepsilon_v^p}{d\varepsilon_1^p}\label{eq:rowe0}
+\end{align}
+Roweの原式は $\tan^2(45^\circ+\varphi_f/2)$ の形で書かれているが，$\tan^2(45^\circ+\varphi/2)=(1+\sin\varphi)/(1-\sin\varphi)$ の関係から上の形になる．また，原式の摩擦角 $\varphi_f$ は粒子の詰まり方によって変わる量であるが，Schanz et al.\cite{schanz1999}に従い，体積が変化しなくなるときの摩擦角 $\varphi_{\mathrm{cv}}$（一定値）を用いる．ダイレイタンシー角 $\psi_m$ は，式(\ref{eq:mc})と同じ形で
+\begin{align}
+ D=\frac{1+\sin\psi_m}{1-\sin\psi_m}\quad\Longrightarrow\quad\sin\psi_m=\frac{D-1}{D+1}\label{eq:D}
+\end{align}
+と定義される．式(\ref{eq:mc})と式(\ref{eq:rowe0})から $D$ を求めると
+\begin{align}
+ D=\frac{(1+\sin\varphi_m)(1-\sin\varphi_{\mathrm{cv}})}{(1-\sin\varphi_m)(1+\sin\varphi_{\mathrm{cv}})}
+\end{align}
+となる．これを式(\ref{eq:D})に代入する．分子と分母に $(1-\sin\varphi_m)(1+\sin\varphi_{\mathrm{cv}})$ を掛けると
+\begin{align}
+ \sin\psi_m&=\frac{(1+\sin\varphi_m)(1-\sin\varphi_{\mathrm{cv}})-(1-\sin\varphi_m)(1+\sin\varphi_{\mathrm{cv}})}{(1+\sin\varphi_m)(1-\sin\varphi_{\mathrm{cv}})+(1-\sin\varphi_m)(1+\sin\varphi_{\mathrm{cv}})}\nonumber\\
+ &=\frac{2(\sin\varphi_m-\sin\varphi_{\mathrm{cv}})}{2(1-\sin\varphi_m\sin\varphi_{\mathrm{cv}})}
+\end{align}
+となり，整理すると次の式を得る．Schanz et al.\cite{schanz1999}が用いている形と同じである．
+\begin{align}
+ \sin\psi_m=\frac{\sin\varphi_m-\sin\varphi_{\mathrm{cv}}}{1-\sin\varphi_m\sin\varphi_{\mathrm{cv}}}\label{eq:rowe}
+\end{align}
+$\varphi_m<\varphi_{\mathrm{cv}}$ では $\psi_m<0$ で収縮し，$\varphi_m>\varphi_{\mathrm{cv}}$ では $\psi_m>0$ で膨張する．収縮から膨張に転じる点は，Ishihara et al.\cite{ishihara1975}の変相に対応する．
+
+式(\ref{eq:rowe})のままでは，破壊線に達した後も膨張が続く．そこで，変相の後は，$\sin\psi_m$ に次の減衰を掛ける．
+\begin{align}
+ \sin\psi_m\ \leftarrow\ \sin\psi_m\exp\left(-\frac{\bar\varepsilon^p-\varepsilon_{\mathrm{pt}}}{e_{\mathrm{ref}}}\right)\qquad(\bar\varepsilon^p>\varepsilon_{\mathrm{pt}})\label{eq:decay}
+\end{align}
+$\varepsilon_{\mathrm{pt}}$ は変相が起きるときの相当塑性ひずみである．式(\ref{eq:hard})で $h_r$ の項を無視し，$\varphi_m=\varphi_{\mathrm{cv}}$ とおくと
+\begin{align}
+ \frac{\varepsilon_{\mathrm{pt}}}{a+\varepsilon_{\mathrm{pt}}}=\frac{\sin\varphi_{\mathrm{cv}}-\sin\varphi_{m0}}{\sin\varphi_p-\sin\varphi_{m0}}\quad\Longrightarrow\quad\varepsilon_{\mathrm{pt}}=a\,\frac{\sin\varphi_{\mathrm{cv}}-\sin\varphi_{m0}}{\sin\varphi_p-\sin\varphi_{\mathrm{cv}}}
+\end{align}
+となる．この減衰は，三軸圧縮試験の結果を再現するために本研究で加えたものである．式(\ref{eq:hard})〜(\ref{eq:decay})による $\varphi_m$ と $\psi_m$ の変化の模式図を図\ref{fig:rowe}に示す．
+
+\begin{figure}[htbp]\centering
+% rowe.dat（列 e, phi, psi）がこのフォルダにあればグラフを描き，なければ仮の枠を出す
+\IfFileExists{rowe.dat}{%
+\begin{tikzpicture}
+\begin{axis}[width=105mm,height=62mm,xlabel={相当塑性ひずみ $\bar\varepsilon^p$},ylabel={角度},xmin=0,xmax=3,ymin=-9,ymax=35,
+ xtick=\empty,ytick={0,20.1,24.6,30},yticklabels={$0$,$\varphi_{m0}$,$\varphi_{\mathrm{cv}}$,$\varphi_p$},axis lines=left,clip=false,label style={font=\small},tick label style={font=\small}]
+\addplot[black,line width=1pt,restrict x to domain=0:3] table[x=e,y=phi]{rowe.dat} node[pos=.82,above,font=\small]{発揮摩擦角 $\varphi_m$};
+\addplot[black,dashdotted,line width=1pt,restrict x to domain=0:3] table[x=e,y=psi]{rowe.dat} node[pos=.82,above,font=\small]{ダイレイタンシー角 $\psi_m$};
+\addplot[black!60,dashed,line width=.5pt] coordinates {(0,24.6) (3,24.6)};
+\addplot[black!60,line width=.4pt] coordinates {(0,0) (3,0)};
+\addplot[black!60,dotted,line width=.7pt] coordinates {(0.114,-9) (0.114,24.6)};
+\node[font=\small,anchor=north] at (axis cs:0.16,-9) {$\varepsilon_{\mathrm{pt}}$};
+\end{axis}
+\end{tikzpicture}%
+}{\figdummy{発揮摩擦角とダイレイタンシー角の変化（rowe.dat が必要）}}
+\caption{発揮摩擦角とダイレイタンシー角の変化の模式図（$\varepsilon_{\mathrm{pt}}$ で収縮から膨張に転じる）}\label{fig:rowe}
+\end{figure}
+
+塑性ひずみの向きは，降伏関数の $\varphi_m$ を $\psi_m$ に置き換えた塑性ポテンシャル $g_p$ から求める（非関連流れ則）．塑性体積ひずみを $\varepsilon_v^p$（圧縮が正），塑性偏差ひずみを $\varepsilon_d^p$ とすると
+\begin{align}
+ g_p=q-\beta_mp',\quad\beta_m=\frac{6\sin\psi_m}{3-\sin\psi_m},\qquad
+ d\varepsilon_v^p=d\Lambda\frac{\partial g_p}{\partial p'}=-\beta_m\,d\Lambda,\quad d\varepsilon_d^p=d\Lambda\frac{\partial g_p}{\partial q}=d\Lambda\label{eq:flow}
+\end{align}
+となる．塑性乗数 $d\Lambda\ge0$ は，塑性変形の間は応力が降伏曲面の上にとどまる条件（適合条件 $df=0$）から決まる．
+\begin{align}
+ df=dq-\eta_m\,dp'-p'\frac{d\eta_m}{d\bar\varepsilon^p}d\bar\varepsilon^p=0
+\end{align}
+体積弾性係数を $K_b=2G(1+\nu)/\{3(1-2\nu)\}$ とすると，弾性の関係から
+\begin{align}
+ dq=3G(d\varepsilon_d-d\Lambda),\qquad dp'=K_b(d\varepsilon_v+\beta_md\Lambda)
+\end{align}
+である．相当塑性ひずみの増分を $d\bar\varepsilon^p\simeq d\varepsilon_d^p=d\Lambda$ とし，これらを適合条件に代入して $d\Lambda$ について解くと
+\begin{align}
+ d\Lambda=\frac{3G\,d\varepsilon_d-\eta_mK_b\,d\varepsilon_v}{3G+\eta_m\beta_mK_b+p'\,\dfrac{d\eta_m}{d\bar\varepsilon^p}}\label{eq:dL}
+\end{align}
+を得る．数値計算では，この関係を一般の応力状態について，COMSOLの弾塑性の機能を用いて解く．
 
 \subsection{ハイドレート飽和率への依存 文章×，図×}
+ハイドレートは土粒子どうしを固着させ，あるいは間隙を埋めることで，地盤の強度と剛性を変える．これを表すため，力学パラメータ $X$（$G,\ \varphi_p,\ \varphi_{\mathrm{cv}},\ a,\ e_{\mathrm{ref}}$）を $S_h$ の関数とする．
+\begin{align}
+ X=X(S_h)\qquad(X=G,\ \varphi_p,\ \varphi_{\mathrm{cv}},\ a,\ e_{\mathrm{ref}})\label{eq:xsh}
+\end{align}
+$X(S_h)$ は，$S_h$ の異なるCO$_2$ハイドレート含有砂の三軸圧縮試験\cite{konishi2017}に，\ref{sec:yield}項以降のモデルを当てはめて決める．既往の研究では，たとえばZhang et al.\cite{zhang2024}が，ヤング率を $S_h$ の1次式
+\begin{align}
+ E(S_h)=E_0+(E_H-E_0)S_h
+\end{align}
+で表している．$E_0,\ E_H$ は，それぞれ $S_h=0,\ 1$ のときのヤング率である．
 
-\section{連成のしかた}\label{sec:coup}
-\subsection{式と未知数の対応（式が閉じていることの確認） 文章×，図×}
+$S_h$ が計算中に変化する場合は，応力とひずみの関係を増分形で用いる必要がある．
+\begin{align}
+ d\bm\sigma'=\mathbf D(S_h):(d\bm\varepsilon-d\bm\varepsilon^p)\label{eq:inc}
+\end{align}
+$\mathbf D$ は弾性係数テンソルである．全ひずみの形 $\bm\sigma'=\bm\sigma'_0+\mathbf D(S_h):\bm\varepsilon^e$ のまま $\mathbf D$ を変えると，ひずみが変わらなくても，ハイドレートが生成しただけで応力が変わるという，実際にはない変化が生じるためである．
+
+\begin{memo}
+式(\ref{eq:xsh})の具体的な形は未決定で，現在の解析は $S_h=0$ の値で一定としている．手元の6ケースの同定結果では，$S_h$ との明瞭な関係は見られない．選択肢は，(1) $S_h$ によらず一定とする，(2) 同定した値を補間する，(3) 粘着力の増加として表す，の3つである．(1)なら，この項は「一定とした理由」だけになり，式(\ref{eq:inc})の段落は不要になる．
+\end{memo}
+
+\begin{srcbox}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}p{72mm}@{}}
+内容（式）&仮定&参考文献\\\midrule
+固相の運動量保存則 (\ref{eq:momsh})&A2&Kimoto et al.\cite{kimoto2010} 式(32)--(37)\\
+全応力のつり合い (\ref{eq:eq1})&A8，A18&Kimoto et al.\cite{kimoto2010} 式(38)(39)，Zhang et al.\cite{zhang2024} 式(9)(10)\\
+有効応力（骨格応力） (\ref{eq:skel})，(\ref{eq:eff})&A7&Kimoto et al.\cite{kimoto2010} 式(21)--(28)，Zhang et al.\cite{zhang2024} 式(11)(12)，Terzaghi\cite{terzaghi1943}$^\dagger$\\
+力学の支配方程式 (\ref{eq:mech})&A18，A19&式(\ref{eq:eq2})を変形（本研究で整理）\\
+ひずみ，フックの法則 (\ref{eq:hooke})&A18，A20&Zhang et al.\cite{zhang2024} 式(14)(15)（熱応力の項を除いた形）\\
+発揮摩擦角の定義 (\ref{eq:mc})&--&Schanz et al.\cite{schanz1999} 式(12)（粘着力0の場合）\\
+せん断硬化 (\ref{eq:hard})&A20&双曲線で表す考え方：Schanz et al.\cite{schanz1999}．式の形は本研究\\
+応力比とダイレイタンシー (\ref{eq:rowe0})&--&Rowe\cite{rowe1962} 式(17)\\
+ダイレイタンシー角 (\ref{eq:rowe})&--&Schanz et al.\cite{schanz1999} 式(11)\\
+変相&--&Ishihara et al.\cite{ishihara1975}（変相角の定義）\\
+変相後の減衰 (\ref{eq:decay})&--&本研究\\
+$S_h$ への依存 (\ref{eq:xsh})&--&Zhang et al.\cite{zhang2024} 式(16)（ヤング率の例）
+\end{tabular}
+\end{srcbox}
+
+\section{連成のしかた 文章×，図×}\label{sec:coup}
+\subsection{式と未知数の対応 文章×，図×}
+本章で導いた保存則と，それぞれの式から求める未知数の対応を表\ref{tab:close}に示す．運動量保存は2成分をもつので，独立な式は8本，未知数も8個であり，式は閉じている．$s_w=1-s_c$，$p_c=p+P_c$，$X_s=c_sM_s/\rho_w$ などの残りの変数は，これらの未知数から計算できる．
+
+\begin{table}[htbp]\centering\small
+\caption{支配方程式と未知数の対応}\label{tab:close}
+\begin{tabular}{llll}\toprule
+支配方程式&式&未知数&式を閉じるための構成則\\\midrule
+流体全体の質量保存&(\ref{eq:total})&水圧 $p$&(\ref{eq:darcy})，(\ref{eq:kr})，(\ref{eq:kred})\\
+液体CO$_2$の質量保存&(\ref{eq:mass})&飽和率 $s_c$&(\ref{eq:darcy})，(\ref{eq:pc})，(\ref{eq:kr})\\
+ハイドレートの質量保存&(\ref{eq:mass_hydrate})&飽和率 $S_h$&(\ref{eq:rate})，(\ref{eq:as})，(\ref{eq:pe})\\
+エネルギー保存&(\ref{eq:energy})&温度 $T$&(\ref{eq:rhoc})，(\ref{eq:lam})\\
+溶解CO$_2$の質量保存&(\ref{eq:co2})&濃度 $c$&(\ref{eq:mq})，(\ref{eq:ceq})\\
+塩の質量保存&(\ref{eq:salt})&濃度 $c_s$&(\ref{eq:mq})\\
+固体の運動量保存&(\ref{eq:mech})&変位 $w_r,\ w_z$&(\ref{eq:hooke})，(\ref{eq:f})〜(\ref{eq:flow})\\
+\bottomrule\end{tabular}\end{table}
 
 \subsection{各場の間の連成 文章×，図×}
+各場の間で受け渡される量を表\ref{tab:coup}に示す．
 
-\subsection{変形から流れへの連成（体積ひずみ\texorpdfstring{$\to$}{→}間隙率・浸透率） 文章×，図×}\label{sec:m2h}
+\begin{table}[htbp]\centering\small
+\caption{各場の間で受け渡される量}\label{tab:coup}
+\begin{tabular}{lll}\toprule
+向き&受け渡される量&効果\\\midrule
+T $\to$ C&$p_e(T)$，$k_f(T)$&温度が低いほど生成しやすい\\
+C $\to$ T&$\dot m_c\Delta H_h/M_c$&生成熱で温度が上がり，生成が抑えられる\\
+H $\to$ C&$p_c$，$s_w$，$s_c$，$\bm u_w$&駆動力と反応物を与え，溶質を運ぶ\\
+C $\to$ H&$\dot m_c,\ \dot m_w,\ R_{\mathrm{dis}}$，$\phi_f$，$K$&流体を消費し，流路を狭める\\
+H $\to$ T&$\rho_\beta C_\beta\bm u_\beta$&流れが熱を運ぶ\\
+T $\to$ H&$\rho_c(T,p_c)$，$\mu_c(T,p_c)$&液体CO$_2$の密度と粘度が変わる\\
+C $\to$ C&$c_s\to\Delta T_s,\ X_{\mathrm{eq}}$&濃縮した塩が生成と溶解を抑える\\
+H $\to$ M&$\nabla(p-p_{\mathrm{init}})$&有効応力が変わり，骨格が変形する\\
+C $\to$ M&$X(S_h)$&強度と剛性が変わる\\
+M $\to$ H&$\varepsilon_v\to\phi,\ K$&間隙率と浸透率が変わる（\ref{sec:m2h}項）\\
+\bottomrule\end{tabular}\end{table}
 
-\section{数値解法（COMSOLでの実装，離散化，時間積分）}
+本研究では，THCの式を同時に解いて得た圧力の分布を，式(\ref{eq:mech})に与えて変形を求める一方向連成とする．
 
-\section{まとめ}
+\subsection{変形から流れへの連成 文章×，図×}\label{sec:m2h}
+骨格の変形を流れに反映させる場合の式を導く．体積ひずみは膨張を正とする．土粒子の質量保存は，式(\ref{eq:mass00})で $\alpha=s$，$n_s=1-\phi$，$Q_s=0$ とし，一定の $\rho_s$（仮定A4）で割ると
+\begin{align}
+ \frac{\partial(1-\phi)}{\partial t}+\nabla\cdot\{(1-\phi)\bm v_s\}=0
+\end{align}
+となる．間隙率の空間変化に伴う項 $\bm v_s\cdot\nabla\phi$ は微小として無視し，$\nabla\cdot\bm v_s=\partial\varepsilon_v/\partial t$ を用いると
+\begin{align}
+ \frac{\partial\phi}{\partial t}=(1-\phi)\frac{\partial\varepsilon_v}{\partial t}\label{eq:phiev}
+\end{align}
+を得る．これはZhang et al.\cite{zhang2024}の式と同じである．変数を分離して初期値 $\phi_0$ から積分すると
+\begin{align}
+ \int_{\phi_0}^{\phi}\frac{d\phi}{1-\phi}=\int_0^{\varepsilon_v}d\varepsilon_v\quad\Longrightarrow\quad\phi=1-(1-\phi_0)e^{-\varepsilon_v}\simeq\phi_0+(1-\phi_0)\varepsilon_v\label{eq:phi}
+\end{align}
+となる．
+
+次に，流れの式への影響を求める．$\bm v_s\ne\bm 0$ の流体の質量保存則(\ref{eq:massvs})を $\rho_\beta$ で割り，$\beta=w,c$ について足す．\ref{sec:peq}項と同じ手順により，式(\ref{eq:p1})に骨格の動きの項が加わって
+\begin{align}
+ \frac{\partial\phi_f}{\partial t}+\phi_f\frac{\partial\varepsilon_v}{\partial t}+\phi_f\sum_\beta\frac{s_\beta}{\rho_\beta}\frac{\partial\rho_\beta}{\partial t}+\sum_\beta\frac{1}{\rho_\beta}\nabla\cdot(\rho_\beta\bm u_\beta)=\sum_\beta\frac{Q_\beta}{\rho_\beta}\label{eq:p2}
+\end{align}
+となる．ハイドレートも骨格とともに動く（仮定A2）ので，その質量保存は，式(\ref{eq:hyd00})で $\bm v_h=\bm v_s$ として
+\begin{align}
+ \frac{\partial n_h}{\partial t}+n_h\frac{\partial\varepsilon_v}{\partial t}=\frac{\dot m_h}{\rho_h}
+\end{align}
+である．$\phi_f=\phi-n_h$ と式(\ref{eq:phiev})を用いると，式(\ref{eq:p2})の左辺の最初の2項は
+\begin{align}
+ \frac{\partial\phi_f}{\partial t}+\phi_f\frac{\partial\varepsilon_v}{\partial t}
+ &=\left\{(1-\phi)\frac{\partial\varepsilon_v}{\partial t}-\frac{\dot m_h}{\rho_h}+n_h\frac{\partial\varepsilon_v}{\partial t}\right\}+(\phi-n_h)\frac{\partial\varepsilon_v}{\partial t}\nonumber\\
+ &=\frac{\partial\varepsilon_v}{\partial t}-\frac{\dot m_h}{\rho_h}
+\end{align}
+と簡単になる．したがって，変形を考慮した圧力の式は，式(\ref{eq:peq})に対応して
+\begin{align}
+ \frac{\partial\varepsilon_v}{\partial t}+\phi_fs_c\beta_c\frac{\partial p}{\partial t}+\nabla\cdot(\bm u_w+\bm u_c)=\frac{\dot m_h}{\rho_h}+\frac{Q_w}{\rho_w}+\frac{Q_c}{\rho_c}\label{eq:p3}
+\end{align}
+となる．式(\ref{eq:peq})と比べると，間隙圧縮率の項 $\phi_fc_p\,\partial p/\partial t$ が，体積ひずみの時間変化 $\partial\varepsilon_v/\partial t$ に置き換わっている．すなわち，一方向連成での $c_p$ は骨格の変形を近似的に表すものであり，双方向の連成では両方を同時に用いてはならない．
+
+$c_p$ がどの程度の剛性に当たるかを調べる．側方が拘束され，鉛直の全応力が一定のとき，弾性の範囲では，水圧の上昇 $\Delta p$ による体積ひずみは
+\begin{align}
+ \Delta\varepsilon_v=\frac{\Delta p}{M_v},\qquad M_v=\frac{2G(1-\nu)}{1-2\nu}
+\end{align}
+である．これを間隙圧縮率による体積の増加 $\phi_0c_p\Delta p$ と等しいとおくと
+\begin{align}
+ c_p=\frac{1}{\phi_0M_v}\label{eq:cpm}
+\end{align}
+となる．$c_p$ がこの値と大きく異なる場合は，流れの計算と力学の計算とで，骨格の剛性が整合していないことになる．
+
+浸透率への影響は，Kozeny式(\ref{eq:kozeny})から求められる．土粒子の量が変わらなければ，比表面積は土粒子の体積分率に比例する（$A_s\propto1-\phi$）ので，ハイドレートの影響（式(\ref{eq:kred})）と合わせて
+\begin{align}
+ K=K_0\left(\frac{\phi}{\phi_0}\right)^3\left(\frac{1-\phi_0}{1-\phi}\right)^2(1-S_h)^{N_K}\label{eq:kphi}
+\end{align}
+となる．
+
+\begin{memo}
+この項は，双方向連成を行うかで扱いが変わる．行わないなら，式(\ref{eq:p3})までを示して「本研究では一方向とした」と書き，式(\ref{eq:cpm})を使って影響を考察で述べる．行うなら，流れの計算から $c_p$ を外し，$\partial\varepsilon_v/\partial t$，式(\ref{eq:phi})，式(\ref{eq:kphi})を入れる．
+\end{memo}
+
+\begin{srcbox}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{42mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}p{72mm}@{}}
+内容（式）&仮定&参考文献\\\midrule
+間隙率の変化 (\ref{eq:phiev})&A4，A18&Zhang et al.\cite{zhang2024} 式(1)--(3)\\
+変形を考慮した圧力の式 (\ref{eq:p3})&A2，A4，A18&式(\ref{eq:massvs})を変形（本研究で整理）．同様の扱いはKimoto et al.\cite{kimoto2010} 式(17)(18)\\
+$c_p$ と剛性の関係 (\ref{eq:cpm})&A20&本研究で整理\\
+浸透率 (\ref{eq:kphi})&A10&Kozeny式(\ref{eq:kozeny})から導出（本研究で整理）．Kimoto et al.\cite{kimoto2010} 式(60)は間隙比の指数関数を用いる
+\end{tabular}
+\end{srcbox}
+
+\section{数値解法 文章×，図×}\label{sec:num}
+\subsection{COMSOLでの実装 文章×，図×}
+支配方程式は，有限要素法による汎用の数値解析ソフトウェアCOMSOL Multiphysics 6.4で解く．各式とCOMSOLのフィジックスの対応を表\ref{tab:comsol}に示す．保存則の骨組みは各フィジックスが備えており，本章で導いた構成則と湧き出し項を変数として与える．
+
+\begin{table}[htbp]\centering\small
+\caption{支配方程式とCOMSOLのフィジックスの対応}\label{tab:comsol}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{45mm}>{\raggedright\arraybackslash}p{56mm}}\toprule
+支配方程式&フィジックス&与える量\\\midrule
+流体全体の質量保存&ダルシー則，多孔質媒体中の多相流（連成）&$\phi_f$，$K$，重力\\
+液体CO$_2$の質量保存&多孔質媒体中の相輸送&$k_{r\beta}$，$P_c$，湧き出し $Q_w,\ Q_c$\\
+ハイドレートの質量保存&ドメイン常微分方程式&$\phi_0\rho_h$，$\dot m_h$\\
+エネルギー保存&多孔質媒体の伝熱&$(\rho C)_{\mathrm{eff}}$，$\lambda_{\mathrm{eff}}$，流速，熱源\\
+溶質の質量保存&多孔質媒体の希釈種輸送&$\theta$，$\bm u_w$，$D_i$，$R_{\mathrm{dis}}$\\
+固体の運動量保存&固体力学&初期応力，浸透力，$\varphi_m$，$\psi_m$\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{空間の離散化 文章×，図×}
+本章で導いた質量，エネルギー，溶質の保存則は，単位体積あたりの量を $\Psi$，流束を $\bm F$，湧き出しを $Q$ とすると，いずれも $\partial\Psi/\partial t+\nabla\cdot\bm F=Q$ の形に書ける．この式に試験関数 $\delta\Psi$ を掛けて領域 $\Omega$ 全体で積分し，流束の項を部分積分すると，弱形式が得られる．
+\begin{align}
+ \int_\Omega\delta\Psi\,\frac{\partial\Psi}{\partial t}\,dV-\int_\Omega\nabla(\delta\Psi)\cdot\bm F\,dV+\oint_{\partial\Omega}\delta\Psi\,\bm F\cdot\bm n\,dA=\int_\Omega\delta\Psi\,Q\,dV\label{eq:weak}
+\end{align}
+左辺第3項に流束の境界条件を与える．
+
+解析領域は坑井を中心軸とする軸対称とするので，全ての量は半径 $r$ と鉛直座標 $z$ だけの関数である．半径 $r$ から $r+dr$，高さ $dz$ の環状の要素を考えると，体積は $dV=2\pi r\,dr\,dz$ であり，発散は
+\begin{align}
+ \nabla\cdot\bm F=\frac{1}{2\pi r\,dr\,dz}\left\{\frac{\partial(2\pi r\,dz\,F_r)}{\partial r}dr+\frac{\partial(2\pi r\,dr\,F_z)}{\partial z}dz\right\}=\frac1r\frac{\partial(rF_r)}{\partial r}+\frac{\partial F_z}{\partial z}\label{eq:axi}
+\end{align}
+となる．領域を四角形要素に分割し，各要素の中で未知数を形状関数で補間して式(\ref{eq:weak})に代入すると，節点の値についての連立常微分方程式となる．水圧 $p$ には1次要素を用いる．$S_h$ は空間微分を含まないので，要素ごとに一定とする．
+
+圧入は，坑井に接する円筒形の領域での一定の湧き出し $Q_{\mathrm{inj}}$ として与える．この領域の外端は要素の境界に一致させる．湧き出しの分布が要素の途中で変化すると，式ごとに積分点の数が異なるため，式の間で圧入量に差が生じるからである．
+
+\subsection{時間積分 文章×，図×}
+時間積分には，後退差分法（BDF）の1次，すなわち後退オイラー法を用いる．時刻 $t^{k}$ の値を上付きの $k$ で表すと，保存則は
+\begin{align}
+ \frac{\Psi^{k+1}-\Psi^{k}}{\Delta t}+\nabla\cdot\bm F^{k+1}=Q^{k+1}
+\end{align}
+となる．右辺と流束を新しい時刻で評価する陰解法なので，急な反応があっても安定に解ける．時間刻みは，相対許容誤差を満たすように，上限の範囲内で自動的に調整する．各時間刻みでは，THCの全ての未知数をまとめて，ニュートン法で反復して解く（完全連成）．
+
+\begin{memo}
+$p$ と $S_h$ 以外の要素の次数は，最終のモデルで確認して書き加える．要素の幅，許容誤差，時間刻みの上限は第4章に示す．
+\end{memo}
+
+\subsection{数値安定化のための処理 文章×，図×}
+計算を安定に進めるため，表\ref{tab:stab}の処理を加えた．これらは物理法則ではないので，支配方程式とは区別する．
+
+\begin{table}[htbp]\centering\small
+\caption{数値安定化のための処理}\label{tab:stab}
+\begin{tabular}{p{33mm}>{\raggedright\arraybackslash}p{54mm}>{\raggedright\arraybackslash}p{50mm}}\toprule
+対象&処理&理由\\\midrule
+毛管圧 $P_c$&上限 $P_{\mathrm{cap}}$ を設け，$P_{\mathrm{cap}}\tanh(P_c/P_{\mathrm{cap}})$ とする&$S_e\to0$ での発散を防ぐ\\
+浸透率 $K$&$K/K_0$ に小さな値 $K_{\min}$ を加える&$S_h\to1$ で流れが完全に止まるのを防ぐ\\
+反応速度 $\dot m_c$&関数 $f_{\mathrm{on}}$（式(\ref{eq:fon})）を掛ける&反応物がない所での反応と，間隙の完全な閉塞を防ぐ\\
+体積含水率 $\theta$&$s_w$ に小さな下限値を設ける&水がない所で溶質の式が解けなくなるのを防ぐ\\
+有効熱伝導率 $\lambda_{\mathrm{eff}}$&平方根の中に小さな値を加える&飽和率が0の点で微分が発散するのを防ぐ\\
+\bottomrule\end{tabular}\end{table}
+
+相輸送の式に等方性の人工拡散を加えることは行わない．人工拡散による水の移動は，溶質の式で用いる $\bm u_w$ に含まれないため，式(\ref{eq:conc})で前提とした水と溶質の質量保存の整合が崩れ，塩分が実際より低く計算されるからである．
+
+\section{まとめ 文章×，図×}
+本章では，保存則に構成則を加えることで，液体CO$_2$の圧入とCO$_2$ハイドレートの生成を扱うTHMC連成の支配方程式を導いた．最終的に解く必要がある方程式は次の7本である．
+
+\par\medskip\noindent ・流体全体の質量保存則（未知数：水圧 $p$）
+\begin{align}
+ \frac{\partial}{\partial t}\bigl\{\phi_f(\rho_ws_w+\rho_cs_c)\bigr\}
+ -\nabla\cdot\Bigl\{\sum_{\beta=w,c}\frac{\rho_\beta Kk_{r\beta}}{\mu_\beta}(\nabla p_\beta+\rho_\beta g\,\bm e_z)\Bigr\}=-\dot m_h+Q_{\mathrm{inj}}
+\end{align}
+\par\medskip\noindent ・液体CO$_2$の質量保存則（未知数：液体CO$_2$の飽和率 $s_c$）
+\begin{align}
+ \frac{\partial}{\partial t}(\phi_f\rho_cs_c)-\nabla\cdot\left\{\frac{\rho_cKk_{rc}}{\mu_c}\bigl(\nabla(p+P_c)+\rho_cg\,\bm e_z\bigr)\right\}=-\dot m_c-M_cR_{\mathrm{dis}}+Q_{\mathrm{inj}}
+\end{align}
+\par\medskip\noindent ・ハイドレートの質量保存則と反応速度式（未知数：ハイドレート飽和率 $S_h$）
+\begin{align}
+ \phi_0\rho_h\frac{\partial S_h}{\partial t}=\dot m_h=\frac{M_h}{M_c}\dot m_c,\qquad\dot m_c=M_ck_fA_s(p+P_c-p_e)f_{\mathrm{on}}
+\end{align}
+\par\medskip\noindent ・熱の移動の方程式（未知数：温度 $T$）
+\begin{align}
+ (\rho C)_{\mathrm{eff}}\frac{\partial T}{\partial t}+(\rho_wC_w\bm u_w+\rho_cC_c\bm u_c)\cdot\nabla T-\nabla\cdot(\lambda_{\mathrm{eff}}\nabla T)=\frac{\dot m_c}{M_c}\Delta H_h+Q_{\mathrm{inj}}C_c(T_{\mathrm{inj}}-T)
+\end{align}
+\par\medskip\noindent ・溶解CO$_2$の移流拡散方程式（未知数：溶解CO$_2$の濃度 $c$）
+\begin{align}
+ \frac{\partial(\theta c)}{\partial t}+\nabla\cdot(\bm u_wc-\theta D_e\nabla c)=k_{\mathrm{dis}}\,\theta\,(c_{\mathrm{eq}}-c)\,a_{\mathrm{dis}}
+\end{align}
+\par\medskip\noindent ・塩の移流拡散方程式（未知数：塩の濃度 $c_s$）
+\begin{align}
+ \frac{\partial(\theta c_s)}{\partial t}+\nabla\cdot(\bm u_wc_s-\theta D_{e,s}\nabla c_s)=0
+\end{align}
+\par\medskip\noindent ・固体の力のつり合い式（未知数：変位 $\bm w$）
+\begin{align}
+ \nabla\cdot\left\{\bm\sigma'_0+\mathbf D:(\bm\varepsilon-\bm\varepsilon^p)\right\}-\nabla(p-p_{\mathrm{init}})-\rho'g\,\bm e_z=\bm 0
+\end{align}
+
+枠組みを参考にしたKimoto et al.\cite{kimoto2010}は，メタンハイドレートの分解とそれに伴う地盤の変形を対象とし，間隙の流体を気体と水としている．これに対し，本章の定式化の特徴は次の4点である．
+\begin{enumerate}
+ \item CO$_2$を液体として扱い，その密度と粘度の温度・圧力依存性，および水との密度差による上昇を考慮している点
+ \item ハイドレートの生成と分解を同じ速度式で扱い，流体の消費，生成熱，浸透率の低下を同時に考慮している点
+ \item 溶解CO$_2$と塩の輸送を解き，生成に伴う塩の濃縮と，それによる相平衡の変化を考慮している点
+ \item 変相を表すせん断硬化型の弾塑性モデルを用い，圧入に伴う骨格の収縮と膨張を扱える点
+\end{enumerate}
 
 \end{document}
